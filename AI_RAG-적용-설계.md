@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki)
+
 # RAG
 - RAG는 언어 모델이 가지고 있는 제한된 사전 지식만으로는 해결할 수 없는 몬제를 보완하는 구조
 - 외부 지식 저장소에 정보를 검색한 후 이를 포함하여 모델의 응답을 생성하여 보다 정확하고 최신의 답변을 생성

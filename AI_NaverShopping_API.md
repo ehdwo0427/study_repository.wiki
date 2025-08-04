@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki)
+
 # Naver Shopping API
 
 Naver에서 제공하는 검색 API를 통해 추천 아이템 가격, 링크, 이미지를 return 할 수 있다.

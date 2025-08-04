@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki)
+
 ## Base Model
 [Link](https://huggingface.co/fluently/Fluently-XL-Final)
 

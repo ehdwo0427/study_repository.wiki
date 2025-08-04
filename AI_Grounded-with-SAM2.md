@@ -1,4 +1,4 @@
-상위 문서로 이동 : [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
+상위 문서로 이동 : [AI Wiki](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki)
 
 # Grounded with SAM2
 - We use **Grounded SAM2** to automatically detect and segment objects in an image based on a text prompt (e.g., `"monitor. keyboard. mouse."`).

@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki)
+
 # LangChain 도입 검토
 - 현재는 FastAPI 기반의 REST 구조만으로도 서비스가 충분히 작동하며 LangChain의 체인 구조를 도입할 필요성이 없을 것으로 판단
 

@@ -1,3 +1,5 @@
+상위 문서로 이동 : [AI Wiki](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki)
+
 # 최종 서비스 아키텍처 다이어그램
 ## 전체 아키텍처
 ![image](https://github.com/user-attachments/assets/e06040a8-878b-4156-a48a-7c7fd8c34346)
