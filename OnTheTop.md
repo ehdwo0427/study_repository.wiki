@@ -1,5 +1,5 @@
 ### 프로젝트 기간: 2025.03.31 - 2025.08.01 <br>
-### [서비스 바로가기](https://onthe-top.com/)
+### [서비스 바로가기(종료)](https://onthe-top.com/)
 
 <br>
 
@@ -9,7 +9,6 @@
 > - [팀원 소개](#팀원-소개)
 > - [기술 스택](#기술-스택)
 > - [개발 일정](#개발-일정)
-> - [아키텍처 구조](#아키텍처-구조)
 > - [API 명세서](#api-명세서)
 > - [위키 보기](#위키-보기)
 
@@ -40,7 +39,7 @@
 - 관심 있는 아이템이나 셋업 구성을 따로 모아보며 추후 구매 또는 참고가 가능합니다.
 
 ### 4. 특가 이벤트 및 포인트 기반 구매 시스템
-- 특정 시간대(매일 오전 10시 등)에 한정된 수량의 특가 상품을 제공하는 정기 이벤트를 운영합니다.
+- 특정 시간대(매일 오후 11시 등)에 한정된 수량의 특가 상품을 제공하는 정기 이벤트를 운영합니다.
 - 커뮤니티 활동, AI 이미지 생성, 스크랩 등의 서비스 이용에 따라 포인트가 적립됩니다.
 - 적립된 포인트를 활용하여 서비스 내에서 데스크 아이템을 직접 구매할 수 있으며, 현금 결제가 필요 없는 순환 구조를 유도합니다.
 
@@ -61,10 +60,10 @@
 
 | 분류 | 기술 |
 |------|------|
-| Frontend | Ex) React, TypeScript |
-| Backend | Ex) Spring Boot |
+| Frontend | React, TypeScript |
+| Backend | Spring Boot |
 | DevOps | AWS, GCP, GitHub Actions, Docker, Kubernetes, Nginx |
-| AI | Ex) YOLOv8, CLIP, DALL-E |
+| AI | Blip, Grounding Dino, SAM2, SDXL(Stable Diffusion XLarge), SDXL inpainting |
 
 <br>
 
@@ -77,10 +76,6 @@
 | 04/28 ~ 05/09 | 개발 |
 | MM/DD ~ MM/DD | 테스팅 및 1차 배포 |
 
-<br>
-
-## 아키텍처 구조
-> (이미지 혹은 도식 첨부)
 
 <br>
 
@@ -90,7 +85,4 @@
 <br>
 
 ## 위키 보기
-- [Frontend Wiki](https://github.com/100-hours-a-week/16-sample-wiki/wiki/Frontend-Wiki)
-- [Backend Wiki](https://github.com/100-hours-a-week/16-sample-wiki/wiki/Backend-Wiki)
-- [AI Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-Wiki)
-- [Cloud Wiki](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/Cloud-Wiki)
+- [AI Wiki](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki)
