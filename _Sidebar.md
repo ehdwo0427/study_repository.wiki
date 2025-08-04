@@ -14,3 +14,5 @@
 
 ## 📫 Contact
 - [GitHub](https://github.com/ehdwo0427)
+- [이동재_포트폴리오](https://github.com/ehdwo0427/study_repository/tree/main)
+- Email: ehdwo0427@naver.com
