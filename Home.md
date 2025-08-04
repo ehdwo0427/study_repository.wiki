@@ -1,3 +1,4 @@
+---
 
 ## ✨ 이동재 Wiki
 
@@ -6,11 +7,13 @@
 
 ---
 
+
 ## 🧩 프로젝트 경험
 
 | 프로젝트명                                                                   | 기간                       | 설명                                                                             |
 | ----------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------ |
-| [[OnTheTop](https://github.com/ehdwo0427/study_repository/wiki/OnTheTop)](https://github.com/ehdwo0427/study_repository/wiki/OnTheTop) | 2025.03.31 \~ 2025.08.01 | Stable Diffusion 기반 데스크테리어 이미지 생성 서비스. 객체 인식 → 프롬프트 생성 → 이미지 생성까지 E2E 파이프라인 구성 |
+| [OnTheTop](https://github.com/ehdwo0427/study_repository/wiki/OnTheTop) | 2025.03.31 \~ 2025.08.01 | Stable Diffusion 기반 데스크테리어 이미지 생성 서비스. 객체 인식 → 프롬프트 생성 → 이미지 생성까지 E2E 파이프라인 구성 |
+
 
 ---
 
@@ -18,7 +21,7 @@
 
 | 분류         | 설명                                 | 링크                                                                        |
 | ---------- | ---------------------------------- | ------------------------------------------------------------------------- |
-| AI 위키      | 프로젝트 중 발생한 기술 이슈 및 해결 방법, 일정 관리 정리 | [[AI wiki](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki)](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki) |
+| AI 위키      | 프로젝트 중 발생한 기술 이슈 및 해결 방법, 일정 관리 정리 | [AI wiki](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki) |
 
 ---
 
@@ -32,8 +35,8 @@
 
 ## 📫 Contact
 
-* GitHub: [[@ehdwo0427](https://github.com/ehdwo0427)](https://github.com/ehdwo0427)
-* Email: (ehdwo0427@naver.com)
+* GitHub: [@ehdwo0427](https://github.com/ehdwo0427)
+* Email: ehdwo0427@naver.com
 * 포트폴리오: []()
 
 ---
