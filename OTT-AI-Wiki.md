@@ -23,7 +23,7 @@
 | 04/21 | [CNN 모델 성능 점검](https://github.com/ehdwo0427/study_repository/wiki/AI_CNN-모델-성능-점검) |
 | 04/22 | [DALL-E3관련 SDXL LoRA 테스트](https://github.com/ehdwo0427/study_repository/wiki/DALL%E2%80%90E3관련-SDXL-LoRA-테스트) |
 | 04/27 | [AI_LoRA 예비 테스트](https://github.com/ehdwo0427/study_repository/wiki/AI_Image_generated_test) |
-| 04/29 | [LoRA 3종 테스트](https://github.comehdwo0427/study_repository/wiki/AI_LoRA_3종-test) |
+| 04/29 | [LoRA 3종 테스트](https://github.com/ehdwo0427/study_repository/wiki/AI_LoRA_3종-test) |
 | 05/01 | [CNN Local 테스트](https://github.com/ehdwo0427/study_repository/wiki/AI_CNN-Local-test) |
 | 05/02 | [SAM 2.1 테스트](https://github.com/ehdwo0427/study_repository/wiki/AI_SAM_test) |
 | 05/03 | [img2txt-GPT-4o-SDXL 테스트](https://github.com/ehdwo0427/study_repository/wiki/img2txt---GPT-4o---SDXL-파인튜닝-버전) |
