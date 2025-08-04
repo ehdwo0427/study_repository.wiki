@@ -37,6 +37,6 @@
 
 * GitHub: [@ehdwo0427](https://github.com/ehdwo0427)
 * Email: ehdwo0427@naver.com
-* 포트폴리오: [이동재_포트폴리오](https://github.com/ehdwo0427/study_repository/blob/main/이동재_포트폴리오.pdf)
+* 포트폴리오: [이동재_포트폴리오](https://github.com/ehdwo0427/study_repository/tree/main)
 
 ---
