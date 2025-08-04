@@ -16,29 +16,29 @@
 ## 개발 일정
 | 기간 | 주요 작업 |
 |------|-------------|
-| 04/14 | [DeepSeek Janus pro 7b 성능 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/25-04-14_AI) |
+| 04/14 | [DeepSeek Janus pro 7b 성능 테스트](https://github.com/ehdwo0427/study_repository/wiki/25-04-14_AI) |
 | 04/15 | [API 설계](#API-설계) |
-| 04/16 | [HiDeream 모델 성능 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_hideream%E2%80%90I1%E2%80%90Full-모델-성능-평가) |
-| 04/17 | [Naver Shopping API 설계 예시](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_NaverShopping_API) |
-| 04/21 | [CNN 모델 성능 점검](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_CNN-모델-성능-점검) |
-| 04/22 | [DALL-E3관련 SDXL LoRA 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/DALL%E2%80%90E3관련-SDXL-LoRA-테스트) |
-| 04/27 | [AI_LoRA 예비 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_Image_generated_test) |
-| 04/29 | [LoRA 3종 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_LoRA_3종-test) |
-| 05/01 | [CNN Local 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_CNN-Local-test) |
-| 05/02 | [SAM 2.1 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SAM_test) |
-| 05/03 | [img2txt-GPT-4o-SDXL 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/img2txt---GPT-4o---SDXL-파인튜닝-버전) |
-| 05/06 | [프롬프트 엔지니어링 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/프롬프트-엔지니어링-테스트)
-| 05/11 | [img2txt-전반적인-트러블슈팅과-버전업](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/img2txt-전반적인-트러블슈팅과-버전업) |
-| 05/15 | [Grounded with SAM2](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_Grounded-with-SAM2) |
-| 05/19 | [SDXL inpainting with Grounded SAM2](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL_inpainting_with_GroundedSAM2) | 
-| 05/21 | [SDXL SAM Issue](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL-SAM) |
-| 05/22 | [Mask Test](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_SDXL_Mask_Test) |
-| 05/23 | [Grounding DINO](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_Grounding_DINO_Test) |
-| 05/26 | [v2 pipeline test (이미지 생성부분)](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_v2_pipeline_test_for_vision) |
-| 05/28 | [v2 pipeline performance test](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_v2_pipeline_performance_test) |
-| 06/02 | [Solving Masking Issue](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_new_mask_test) |
-| 06/05 | [요일별 이미지 생성(만우절 느낌) 테스트](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/요일별-이미지-생성(만우절-느낌%3F!)-테스트) |
-| 06/22 | [LoRA unload test](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/LoRA-load,-unload-test-메모리-관리를-위한-테스트) |
+| 04/16 | [HiDeream 모델 성능 테스트](https://github.com/ehdwo0427/study_repository/wiki/AI_hideream%E2%80%90I1%E2%80%90Full-모델-성능-평가) |
+| 04/17 | [Naver Shopping API 설계 예시](https://github.com/ehdwo0427/study_repository/wiki/AI_NaverShopping_API) |
+| 04/21 | [CNN 모델 성능 점검](https://github.com/ehdwo0427/study_repository/wiki/AI_CNN-모델-성능-점검) |
+| 04/22 | [DALL-E3관련 SDXL LoRA 테스트](https://github.com/ehdwo0427/study_repository/wiki/DALL%E2%80%90E3관련-SDXL-LoRA-테스트) |
+| 04/27 | [AI_LoRA 예비 테스트](https://github.com/ehdwo0427/study_repository/wiki/AI_Image_generated_test) |
+| 04/29 | [LoRA 3종 테스트](https://github.comehdwo0427/study_repository/wiki/AI_LoRA_3종-test) |
+| 05/01 | [CNN Local 테스트](https://github.com/ehdwo0427/study_repository/wiki/AI_CNN-Local-test) |
+| 05/02 | [SAM 2.1 테스트](https://github.com/ehdwo0427/study_repository/wiki/AI_SAM_test) |
+| 05/03 | [img2txt-GPT-4o-SDXL 테스트](https://github.com/ehdwo0427/study_repository/wiki/img2txt---GPT-4o---SDXL-파인튜닝-버전) |
+| 05/06 | [프롬프트 엔지니어링 테스트](https://github.com/ehdwo0427/study_repository/wiki/프롬프트-엔지니어링-테스트)
+| 05/11 | [img2txt-전반적인-트러블슈팅과-버전업](https://github.com/ehdwo0427/study_repository/wiki/img2txt-전반적인-트러블슈팅과-버전업) |
+| 05/15 | [Grounded with SAM2](https://github.com/ehdwo0427/study_repository/wiki/AI_Grounded-with-SAM2) |
+| 05/19 | [SDXL inpainting with Grounded SAM2](https://github.com/ehdwo0427/study_repository/wiki/AI_SDXL_inpainting_with_GroundedSAM2) | 
+| 05/21 | [SDXL SAM Issue](https://github.com/ehdwo0427/study_repository/wiki/AI_SDXL-SAM) |
+| 05/22 | [Mask Test](https://github.com/ehdwo0427/study_repository/wiki/AI_SDXL_Mask_Test) |
+| 05/23 | [Grounding DINO](https://github.com/ehdwo0427/study_repository/wiki/AI_Grounding_DINO_Test) |
+| 05/26 | [v2 pipeline test (이미지 생성부분)](https://github.com/ehdwo0427/study_repository/wiki/AI_v2_pipeline_test_for_vision) |
+| 05/28 | [v2 pipeline performance test](https://github.com/ehdwo0427/study_repository/wiki/AI_v2_pipeline_performance_test) |
+| 06/02 | [Solving Masking Issue](https://github.com/ehdwo0427/study_repository/wiki/AI_new_mask_test) |
+| 06/05 | [요일별 이미지 생성(만우절 느낌) 테스트](https://github.com/ehdwo0427/study_repository/wiki/요일별-이미지-생성(만우절-느낌%3F!)-테스트) |
+| 06/22 | [LoRA unload test](https://github.com/ehdwo0427/study_repository/wiki/LoRA-load,-unload-test-메모리-관리를-위한-테스트) |
 <br />
 
 ## RestAPI
