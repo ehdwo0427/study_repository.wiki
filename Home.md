@@ -1,6 +1,39 @@
-# 이동재 wiki
 
-## 프로젝트 : [OnTheTop (2025.03.31 ~ 2025.08.01)](https://github.com/ehdwo0427/study_repository/wiki/OnTheTop)
+## ✨ 이동재 Wiki
 
-## 공부하면서 정리하는 자료
-[프로젝트하면서 생겼던 이슈와 일정 정리 위키 : AI wiki](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki)
+> “기록은 최고의 복습이다.”
+> 이 위키는 제가 AI 엔지니어로 성장해가는 과정에서 겪은 **프로젝트 경험**, **트러블슈팅**, **학습 정리**를 체계적으로 기록한 공간입니다.
+
+---
+
+## 🧩 프로젝트 경험
+
+| 프로젝트명                                                                   | 기간                       | 설명                                                                             |
+| ----------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------ |
+| [[OnTheTop](https://github.com/ehdwo0427/study_repository/wiki/OnTheTop)](https://github.com/ehdwo0427/study_repository/wiki/OnTheTop) | 2025.03.31 \~ 2025.08.01 | Stable Diffusion 기반 데스크테리어 이미지 생성 서비스. 객체 인식 → 프롬프트 생성 → 이미지 생성까지 E2E 파이프라인 구성 |
+
+---
+
+## 🛠 AI 개발 노트
+
+| 분류         | 설명                                 | 링크                                                                        |
+| ---------- | ---------------------------------- | ------------------------------------------------------------------------- |
+| AI 위키      | 프로젝트 중 발생한 기술 이슈 및 해결 방법, 일정 관리 정리 | [[AI wiki](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki)](https://github.com/ehdwo0427/study_repository/wiki/OTT-AI-Wiki) |
+
+---
+
+## 🧠 이 공간의 목적
+
+* **정리하며 배우기**: 단순 복습이 아닌, 나만의 언어로 다시 쓰기
+* **공유와 협업**: 나의 트러블슈팅 기록이 다른 개발자에게도 도움이 되기를
+* **성장 기록**: 어떤 고민을 했고, 어떤 선택을 했는지 기록함으로써 나를 돌아보기
+
+---
+
+## 📫 Contact
+
+* GitHub: [[@ehdwo0427](https://github.com/ehdwo0427)](https://github.com/ehdwo0427)
+* Email: (ehdwo0427@naver.com)
+* 포트폴리오: []()
+
+---
