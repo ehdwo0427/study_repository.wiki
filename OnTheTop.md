@@ -4,11 +4,11 @@
 <br>
 
 ### 프로젝트 메인 페이지
-<img width="855" height="526" alt="KakaoTalk_Photo_2025-07-03-16-13-45" src="https://github.com/user-attachments/assets/b2dd5bbd-0647-4ac8-9f1d-49a1c8c1aa1b" />
+<img width="400" height="300" alt="KakaoTalk_Photo_2025-07-03-16-13-45" src="https://github.com/user-attachments/assets/b2dd5bbd-0647-4ac8-9f1d-49a1c8c1aa1b" />
 
 
 #### 좌표도 자동으로 검출하고, 추천 물품까지 전달
-<img width="966" height="1537" alt="KakaoTalk_Photo_2025-07-30-19-11-20" src="https://github.com/user-attachments/assets/704dde1f-3050-4184-9b66-d26088eb6d69" />
+<img width="400" height="600" alt="KakaoTalk_Photo_2025-07-30-19-11-20" src="https://github.com/user-attachments/assets/704dde1f-3050-4184-9b66-d26088eb6d69" />
 
 
 
