@@ -5,6 +5,7 @@
 
 ## 🧩 프로젝트
 - [OnTheTop](OnTheTop)
+- [포도밭 병해충 탐지 및 수확량 예측](https://github.com/ehdwo0427/study_repository/wiki/포도밭-병해충-탐지-및-수확량-예측)
 
 ## 🛠 AI 개발 노트
 - [OTT AI Wiki](OTT-AI-Wiki)
