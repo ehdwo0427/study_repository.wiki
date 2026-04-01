@@ -16,6 +16,8 @@
 
 - 모델 추론 2.4GB 사용 (Grounding Dino base 모델 사용)
 
+---
+
 ### 📊 Threshold 설정값 비교 분석
 
 | 구분 | Single Image 결과 | Tiled Image 결과 |
@@ -25,10 +27,14 @@
 |thr=0.30 txt=0.25 | <img src="https://github.com/user-attachments/assets/8d371567-9103-4e50-be15-1447ad7d779f"  width="600" height="400"/> | <img src="https://github.com/user-attachments/assets/083b9302-ad17-409e-a3d2-8f66f2de096d"  width="600" height="400"/> |
 |thr=0.20 txt=0.15 | <img src="https://github.com/user-attachments/assets/16ae7afe-ebb7-445a-a176-f2aea2bb8e16"  width="600" height="400"/> | <img src="https://github.com/user-attachments/assets/b6902e16-7d20-4390-8529-abcc25909f76"  width="600" height="400"/> |
 
+---
+
 ### 문제점
 - 노란색 동그라미 부분이 탐지 되지 않음 결국 small object detection이 필요함 드론으로 하기 때문
     - 크게 박스처리 되는 것도 빼야하기 때문에 문제점이 많다.
 <img src="https://github.com/user-attachments/assets/78a102e7-8e28-4b50-a76c-945a375ada55"  width="800" height="600"/>
+
+---
 
 ### 해결 방법론
 1. 타일링
