@@ -1,19 +1,20 @@
-# OTT(On The Top) AI Wiki
+# 🔬 OnTheTop AI 개발 기록
 
-### [서비스 바로가기](https://onthe-top.com/)
-[AI Repository](https://github.com/100-hours-a-week/16-Hot6-ai) 
+> 📖 [프로젝트 소개로 돌아가기](OnTheTop) | 🏠 [Wiki 홈으로](Home)
 
-[AI CNN Repository](https://github.com/100-hours-a-week/16-Hot6-ai-cnn)
+프로젝트 진행 중 모델 선정부터 성능 최적화까지의 **AI 기술 결정 과정**을 기록합니다.
 
-<br />
+---
 
-## 목차
-> - [개발 일정](#개발-일정)
-> - [API 설계](#API-설계)
+## 📋 빠른 네비게이션
 
-<br />
+- **🕐 [개발 타임라인](#-개발-일정)**: 날짜별 실험 기록
+- **🏗️ [AI 백엔드 설계](#-api-설계)** : 모델 서빙 아키텍처
+- **📊 [프로젝트 마일스톤](#-프로젝트-마일스톤)** : 단계별 목표 및 성과
 
-## 개발 일정
+---
+
+## 🕐 개발 일정
 | 기간 | 주요 작업 |
 |------|-------------|
 | 04/14 | [DeepSeek Janus pro 7b 성능 테스트](https://github.com/ehdwo0427/study_repository/wiki/25-04-14_AI) |
@@ -39,34 +40,28 @@
 | 06/02 | [Solving Masking Issue](https://github.com/ehdwo0427/study_repository/wiki/AI_new_mask_test) |
 | 06/05 | [요일별 이미지 생성(만우절 느낌) 테스트](https://github.com/ehdwo0427/study_repository/wiki/요일별-이미지-생성(만우절-느낌%3F!)-테스트) |
 | 06/22 | [LoRA unload test](https://github.com/ehdwo0427/study_repository/wiki/LoRA-load,-unload-test-메모리-관리를-위한-테스트) |
-<br />
 
-## RestAPI
-[RestAPI](https://docs.google.com/spreadsheets/d/1MIolfJLIqsTWXZxjhpRE-FvihMt-uVgTORCnmG0CvYc/edit?usp=sharing)
+---
 
-<br />
+## 🏗️ API 설계
 
-## API 설계
-단계 1 : [모델 API 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_API설계)
-<br/>
-단계 2 : [모델 추론 성능 최적화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_모델-성능-지표)
-<br/>
-단계 3 : [서비스 아키텍처 모듈화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_서비스-아키텍처-모듈화)
-<br/>
-단계 4: [LangChain 기반 멀티스텝 AI 구현 검토](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_LangChain-기반-멀티스텝-AI-구현-검토)
-<br/>
-단계 5: [RAG 적용 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_RAG-적용-설계)
-<br/>
-단계 6: [MCP 활용 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/MCP-(모델-컨텍스트-프로토콜)-활용-설계)
-<br/>
-단계 7: [서비스 인프라 확장성과 모니터링 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/서비스-인프라-확장-&-모니터링-설계)
-<br/>
-단계 8: [최종 통합 설계 및 회고](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_최종-통합-설계-및-회고)
+### AI 백엔드 아키텍처
 
-## PL 미팅 회의록
-[PL 미팅 회의록](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI-PL-미팅-회의록)
+| 단계 | 주제 | 내용 |
+|------|------|------|
+| 1️⃣ | [모델 API 설계](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_API설계) | FastAPI 기반 추론 엔드포인트 설계 |
+| 2️⃣ | [모델 성능 최적화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_모델-성능-지표) | 응답시간, 메모리, TPS 개선 |
+| 3️⃣ | [서비스 모듈화](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_서비스-아키텍처-모듈화) | 마이크로서비스 아키텍처 설계 |
+| 4️⃣ | [LangChain 멀티스텝](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_LangChain-기반-멀티스텝-AI-구현-검토) | Blip → GPT → SDXL 파이프라인 |
+| 5️⃣ | [RAG 구현](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_RAG-적용-설계) | 벡터 DB 기반 컨텍스트 검색 |
+| 6️⃣ | [최종 통합](https://github.com/100-hours-a-week/16-Hot6-wiki/wiki/AI_최종-통합-설계-및-회고) | 전체 AI 파이프라인 통합 |
 
-## 프로젝트 마일스톤
+### 📊 API 명세
+- [Google Sheet - RestAPI 정의](https://docs.google.com/spreadsheets/d/1MIolfJLIqsTWXZxjhpRE-FvihMt-uVgTORCnmG0CvYc/edit?usp=sharing)
+
+---
+
+## 📊 프로젝트 마일스톤
 
 | 마일스톤                               | 목표 및 주요 작업 (개발자 관점)                                                                                                                                                                                                                                                                                                                                                                                                            |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
