@@ -21,8 +21,8 @@ AI 기반 데스크테리어 추천 서비스
 - [포도 수확량 측정을 위한 Object Detection](grape_bunch_detection)
 - [포도 탐지를 위한 데이터 수집](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-포도탐지를-위한-데이터-수집)
 - [YOLO Model Comparison Summary](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-YOLO-Model-Comparison-Summary)
-- [YOLO Baseline Top3 비교 요약](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-yolo_baseline_top3_summary_20260408)
-- [Grounding DINO vs YOLO Top3 비교 요약](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-grounding_dino_vs_yolo_summary_20260408)
+- [YOLO Baseline Top3 비교 요약](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-yolo_baseline_top3_summary_20260406)
+- [Grounding DINO vs YOLO Top3 비교 요약](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-grounding_dino_vs_yolo_summary_20260407)
 
 ---
 
