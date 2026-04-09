@@ -23,17 +23,34 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 
 ## 🧩 프로젝트 경험
 
-### 🏠 OnTheTop | 데스크테리어 AI 추천 서비스
-**2025.03 ~ 2025.08** |📊 [상세 기록](OnTheTop) | 🔧 [AI 개발 타임라인](OTT-AI-Wiki)
-
-✨ 사용자 책상 이미지 → AI 분석 → 어울리는 아이템 자동 생성 → 바로 구매까지의 **E2E 파이프라인**
-
----
-
 ### 🍇 포도밭 병해충 탐지 및 수확량 예측
 **2026.03 ~ 진행중** | 📊 [상세 기록](https://github.com/ehdwo0427/study_repository/wiki/포도밭-병해충-탐지-및-수확량-예측)
 
 ✨ 드론 이미지에서 작은 객체를 정확히 탐지하는 **Small Object Detection** 기술 연구
+
+핵심 질문:
+- 드론 이미지에서 포도송이를 얼마나 안정적으로 찾을 수 있는가
+- YOLO와 Grounding DINO 중 어떤 접근이 현재 데이터에 더 맞는가
+- small object 환경에서 어떤 실험 순서가 가장 현실적인가
+
+관련 문서 바로가기:
+- [포도 수확량 예측 프로젝트](grape_bunch_detection)
+- [YOLO Model Comparison Summary](deepvisions-YOLO-Model-Comparison-Summary)
+- [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406)
+- [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407)
+
+추천 읽기 순서:
+1. [포도 수확량 예측 프로젝트](grape_bunch_detection)
+2. [YOLO Model Comparison Summary](deepvisions-YOLO-Model-Comparison-Summary)
+3. [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406)
+4. [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407)
+
+---
+
+### 🏠 OnTheTop | 데스크테리어 AI 추천 서비스
+**2025.03 ~ 2025.08** |📊 [상세 기록](OnTheTop) | 🔧 [AI 개발 타임라인](OTT-AI-Wiki)
+
+✨ 사용자 책상 이미지 → AI 분석 → 어울리는 아이템 자동 생성 → 바로 구매까지의 **E2E 파이프라인**
 
 ---
 

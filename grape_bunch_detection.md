@@ -1,5 +1,21 @@
 # 포도 수확량 예측 프로젝트
-## 목표 : 포도 수확량 예측과 포도 수확 시기 예측하기
+## 목표: 포도 수확량 예측과 수확 시기 예측
+
+## 문서 읽는 순서
+
+이 문서는 포도송이 탐지 실험의 출발점을 설명하는 문서다.
+이후 비교 결과는 아래 순서로 읽으면 흐름이 자연스럽다.
+
+1. [YOLO Model Comparison Summary](deepvisions-YOLO-Model-Comparison-Summary)
+2. [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406)
+3. [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407)
+
+## 한눈에 보기
+
+- 초기 빠른 검증: OpenCV bbox, Grounding DINO
+- 확인된 핵심 문제: 드론 이미지에서 small object 누락과 큰 박스 문제
+- 실험 결론: 범용 탐지 모델만으로는 부족했고, 포도송이 특화 데이터 기반 재학습이 필요했음
+- 다음 단계: YOLO baseline 비교, Grounding DINO 비교, 재학습 실험으로 확장
 
 ## 왜 이 실험을 했는가
 
@@ -26,16 +42,17 @@
 드론 이미지에서는 포도송이가 작고 밀집되어 있어 단순 bbox 방식으로는 객체 위치를 제대로 분리하기 어려웠습니다.
 이 한계를 확인하는 것이 중요했던 이유는, 탐지 누락이 그대로 수확량 추정 오차로 이어질 수 있기 때문입니다.
 
-### OpenCV에 bbox 검출하는 방식으로 임의 진행
+### OpenCV 기반 bbox 검출
 | 원본 Image 결과 | bbox |
 | :---: | :---: |
 | <img src="https://github.com/user-attachments/assets/8d371567-9103-4e50-be15-1447ad7d779f"  width="600" height="400"/> | <img src="https://github.com/user-attachments/assets/e974ad12-a496-439b-9efe-35ae70c63c76"  width="600" height="400"/> |
 - 완전 엉망
 
 ---
-## Grounding DINO 사용하여 객체탐지
-### Text 기반으로 빠르게 적용 가능한 Grounding DINO로 bbox 탐지
-### 탐지가 어느 정도 가능하다면 추후 라벨링 기준을 잡고 YOLO 파인튜닝 테스트로도 이어갈 수 있다고 보고 진행
+## Grounding DINO로 객체 탐지 실험
+
+Text prompt 기반으로 빠르게 bbox 탐지를 확인했다.
+탐지가 어느 정도 가능하다면 이후 라벨링 기준을 잡고 YOLO 파인튜닝 테스트로 이어갈 수 있다고 보고 진행했다.
 
 <img src="https://github.com/user-attachments/assets/c33469cc-24e0-4744-9b71-49c1d507423d"  width="600" height="400"/>
 
@@ -76,16 +93,17 @@
 
 ---
 
-### 해결 방법론
-1. 타일링
-    - 이미지를 격자로 나눠 tile 크기 단위로 다시 본다.
-    - 원본 한 장에서 놓치던 작은 물체를 상대적으로 크게 보이게 만들어 탐지 가능성을 높일 수 있다.
-    - 수확량 측정을 위해 개별 포도송이를 세야 하는 상황과도 잘 맞는 접근이다.
+### 타일링
 
-2. SAHI
-    - 슬라이딩 윈도우 방식으로 small object detection 분야에서 자주 쓰인다.
-    - 처리량이 많아지고 overlap 처리에 따라 결과가 많이 달라질 수 있어 설정의 영향이 크다.
-    - bbox 좌표가 윈도우 경계에 따라 달라질 수 있어 후처리 기준도 함께 고민해야 한다.
+- 이미지를 격자로 나눠 tile 크기 단위로 다시 본다.
+- 원본 한 장에서 놓치던 작은 물체를 상대적으로 크게 보이게 만들어 탐지 가능성을 높일 수 있다.
+- 수확량 측정을 위해 개별 포도송이를 세야 하는 상황과도 잘 맞는 접근이다.
+
+### SAHI
+
+- 슬라이딩 윈도우 방식으로 small object detection 분야에서 자주 쓰인다.
+- 처리량이 많아지고 overlap 처리에 따라 결과가 많이 달라질 수 있어 설정의 영향이 크다.
+- bbox 좌표가 윈도우 경계에 따라 달라질 수 있어 후처리 기준도 함께 고민해야 한다.
 
 ## 왜 타일링과 SAHI를 같이 보는가
 
@@ -99,3 +117,9 @@
 - 이 실험을 통해 범용 탐지 모델을 바로 적용하는 것만으로는 부족하다는 점을 확인했다.
 - 따라서 다음 단계는 small object detection 최적화와 포도송이 특화 데이터셋 기반 파인튜닝 검토로 이어진다.
 - 이 과정이 안정화되어야 병해충 탐지와 수확량 측정을 함께 신뢰할 수 있는 구조로 갈 수 있다.
+
+## 다음에 이어서 볼 문서
+
+- [YOLO Model Comparison Summary](deepvisions-YOLO-Model-Comparison-Summary): 이전 YOLO 계열 실험 전체를 해석하는 기준 문서
+- [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406): 실제로 후속 비교 대상으로 좁혀진 YOLO baseline 정리
+- [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407): Grounding DINO와 YOLO Top3를 같은 test set에서 비교한 문서

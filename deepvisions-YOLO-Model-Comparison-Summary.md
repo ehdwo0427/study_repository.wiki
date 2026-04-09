@@ -2,6 +2,19 @@
 
 작성일: 2026-04-03
 
+## 문서 역할
+
+- 이 문서는 이전 YOLO 계열 실험 전체를 읽기 위한 기준 문서다.
+- 세부 선정 결과는 [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406), 계열 비교는 [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407)에서 이어진다.
+
+## 한눈에 보기
+
+- 평가 기준: 회사 자체 드론 데이터 `61장`, GT bbox `412개`
+- 현재 복원 가능한 대표 baseline: `yolov8m_img1280_fold4`, `yolov8m_img1792_fold1`, `yolov8s_img1536_fold4`
+- 균형형 baseline: `yolov8m_img1280_fold4`
+- precision 강점: `yolov8s_img1536_fold4`
+- AP50-95 강점: `yolov8m_img1792_fold1`
+
 ## 왜 이 비교를 했는가
 
 이번 문서는 YOLO 계열 모델을 여러 버전과 설정으로 학습했을 때, 회사 자체 드론 데이터 기준으로 어떤 차이가 나타나는지 전체적으로 확인하기 위해 정리한 문서다.
@@ -56,13 +69,16 @@
 
 ### 전체 비교표
 
-여기에 YOLO 버전별 전체 비교표를 넣는다.
+현재 남아 있는 요약 기록 기준으로 정리 가능한 YOLO 비교 결과는 아래와 같다.
+특히 이 표는 fold 전체 원본 로그를 완전히 복원한 표가 아니라, 후속 Top3 분석과 Grounding DINO 비교 문서에서 재확인된 핵심 baseline 기준표에 가깝다.
 
 | 모델 | 입력 크기 | Fold | Precision | Recall | AP50 | AP50-95 | 메모 |
 |---|---:|---:|---:|---:|---:|---:|---|
-| 여기에 전체 비교표를 추가 |  |  |  |  |  |  |  |
+| `yolov8m_img1280_fold4` | 1280 | 4 | 0.4749 | 0.1998 | 0.2358 | 0.0941 | AP50 기준 최고, Top3 중 가장 균형적인 baseline |
+| `yolov8m_img1792_fold1` | 1792 | 1 | 0.3065 | 0.1845 | 0.2309 | 0.1074 | AP50-95 기준 최고, 위치 정확도 관점에서 상대 강점 |
+| `yolov8s_img1536_fold4` | 1536 | 4 | 0.5042 | 0.1529 | 0.2028 | 0.0907 | Precision 기준 최고, 보수적으로 예측하는 성향 |
 
-이 표는 Top3만 보여주기 위한 표가 아니라, 전체 YOLO 학습 결과를 한 번에 보는 기준표로 사용하는 것이 좋다.
+현재 남아 있는 기록상 이 표는 "YOLO 전체 결과를 읽는 기준표"이면서 동시에, 후속 실험에서 계속 참조한 대표 baseline 3개를 정리한 표라고 보는 편이 가장 정확하다.
 
 ## 모델별 그래프
 
@@ -148,30 +164,11 @@ heatmap은 특히 아래 항목을 볼 때 유용하다.
 
 이 문서는 YOLO 계열 전체 학습 결과를 보여주고, 왜 이런 비교를 했는지 설명하는 문서다.
 
-그 다음 단계에서는 이 전체 결과를 바탕으로:
+권장 읽기 순서는 아래와 같다.
 
-- 어떤 모델을 후속 비교 대상으로 삼을지
-- 왜 그 모델들이 Top3로 좁혀졌는지
-- Grounding DINO와 비교할 대표 baseline을 무엇으로 볼지
-
-를 정리하는 별도 보고서를 만드는 것이 더 자연스럽다.
-
-즉,
-
-- 현재 문서: YOLO 전체 비교와 해석
-- 다음 문서: Top3 선정 보고서
-
-처럼 역할을 나누는 편이 문서 흐름상 더 맞다.
-
-그리고 이 전체 비교 이후의 다음 단계는, 여기서 상대적으로 의미 있었던 YOLO Top3를 뽑아 Grounding DINO와 직접 비교해보는 흐름으로 가는 것이 가장 자연스럽다.
-
-즉 진행 순서는 아래처럼 정리할 수 있다.
-
-1. YOLO 버전별 전체 결과를 먼저 확인한다.
-2. 그 안에서 비교 가치가 있는 Top3 baseline을 정리한다.
-3. 그 Top3를 Grounding DINO와 같은 test 기준에서 다시 비교한다.
-
-이렇게 해야 "YOLO 안에서 어떤 모델이 나았는가"와 "YOLO와 Grounding DINO 중 어떤 계열이 더 적합한가"를 단계적으로 분리해서 볼 수 있다.
+1. 현재 문서: YOLO 전체 비교와 해석
+2. [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406): 후속 비교 대상으로 좁혀진 baseline 정리
+3. [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407): 같은 test set 기준 계열 비교
 
 ## 결론
 

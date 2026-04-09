@@ -2,6 +2,19 @@
 
 작성일: 2026-04-07
 
+## 문서 역할
+
+- 이 문서는 이전 YOLO baseline Top3와 Grounding DINO를 같은 test set에서 직접 비교한 문서다.
+- 문서 흐름상 [YOLO Model Comparison Summary](deepvisions-YOLO-Model-Comparison-Summary), [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406) 다음에 읽는 문서다.
+
+## 한눈에 보기
+
+- 최고 AP50: `Grounding DINO base`
+- 최고 recall: `Grounding DINO base`
+- 최고 precision: `YOLO baseline`
+- 현재 SAHI 설정: 비권장
+- 실무적으로 더 자연스러운 다음 단계: YOLO를 우리 데이터로 재학습해 recall 개선 확인
+
 ## 목적
 
 이 문서는 이전에 완료한 포도송이 검출 실험을 기준으로 다음 내용을 한 번에 정리하기 위한 비교 보고서다.
@@ -15,7 +28,7 @@
 
 이번 비교를 정리한 가장 큰 이유는 단순히 "어떤 모델 점수가 더 높았는가"를 확인하기 위해서만은 아니다.
 
-실제로 드론 환경에서 포도송이를 탐지하려면, 한두 개의 수치보다 "어떤 방식이 우리 문제에 더 맞는가"를 판단하는 과정이 더 중요하다고 느꼈다. 특히 신입 개발자 입장에서는 모델 이름이나 최신 구조만 보고 선택하기보다, 같은 데이터 기준에서 직접 비교해보면서 각 모델의 성격을 이해하는 과정이 꼭 필요하다고 생각했다.
+실제로 드론 환경에서 포도송이를 탐지하려면, 한두 개의 수치보다 "어떤 방식이 우리 문제에 더 맞는가"를 판단하는 과정이 더 중요하다고 느꼈다. 특히 모델 이름이나 최신 구조만 보고 선택하기보다, 같은 데이터 기준에서 직접 비교해보면서 각 모델의 성격을 이해하는 과정이 꼭 필요하다고 생각했다.
 
 이번 실험에서 확인하고 싶었던 질문은 크게 세 가지였다.
 
@@ -198,14 +211,12 @@ precision은 오히려 YOLO baseline이 더 높았다.
 2. Grounding DINO base는 `recall`과 `AP50`이 강하다.
 3. SAHI는 현재 설정에서는 제외하는 편이 낫다.
 
-따라서 다음 단계는 보통 아래 두 방향 중 하나로 정리할 수 있다.
+다음 단계는 보통 아래 두 방향 중 하나로 정리할 수 있다.
 
 - 방향 A: YOLO를 우리 데이터로 더 학습시켜 recall을 끌어올린다.
 - 방향 B: Grounding DINO base를 기준점으로 두고 threshold 튜닝이나 후처리로 precision을 보완한다.
 
 실무적으로는 방향 A가 더 자연스럽다.
-
-이유:
 
 - 현재 YOLO는 우리 도메인에 맞춘 fine-tuning 여지가 크다.
 - Grounding DINO는 zero-shot 또는 generalist 성격이 강해 recall은 좋지만 precision 관리가 더 필요하다.
