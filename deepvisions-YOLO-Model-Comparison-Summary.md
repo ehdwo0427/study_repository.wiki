@@ -70,8 +70,7 @@
 특히 `precision`, `recall`, `AP50`, `AP50-95`를 한 번에 비교할 수 있으면, 어떤 모델이 어떤 성향을 가지는지 빠르게 파악하기 좋다.
 
 ### 주요 지표 비교 그래프
-
-![YOLO 모델별 주요 지표 비교 그래프](여기에-모델별-그래프-이미지-링크-추가)
+![YOLO 모델별 주요 지표 비교 그래프](https://github.com/user-attachments/assets/6196b94c-fd32-4208-b2d2-32faaaa35b7a)
 
 그래프를 볼 때는 다음 관점으로 해석하면 좋다.
 
@@ -86,8 +85,7 @@ heatmap은 숫자 표보다 전체 경향을 더 빠르게 보여준다.
 모델별 강점과 약점이 색으로 드러나기 때문에, "어떤 지표에서 강하고 약한지"를 한눈에 보는 용도로 적합하다.
 
 ### 모델별 지표 Heatmap
-
-![YOLO 모델별 성능 heatmap](여기에-heatmap-이미지-링크-추가)
+![YOLO 모델별 성능 heatmap](https://github.com/user-attachments/assets/df4fa920-11cf-4a9a-97ba-acdaeaf3a6ef)
 
 heatmap은 특히 아래 항목을 볼 때 유용하다.
 
