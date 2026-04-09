@@ -66,13 +66,7 @@
 - `YOLO + SAHI`
 
 ### 원본 산출물
-
-- 비교표:
-  `/mnt/nas3/Datasets_modified/grape_disease_detection_data/grape_bunch_detection_dataset/thsant-wgisd-ab223e5/runs/grounding_dino_test_eval/_summary/comparison_with_yolo_and_sahi.csv`
-- 시각화 그래프:
-  `/mnt/nas3/Datasets_modified/grape_disease_detection_data/grape_bunch_detection_dataset/thsant-wgisd-ab223e5/runs/grounding_dino_test_eval/_summary/comparison_metrics_bars.png`
-- IoU 그래프:
-  `/mnt/nas3/Datasets_modified/grape_disease_detection_data/grape_bunch_detection_dataset/thsant-wgisd-ab223e5/runs/grounding_dino_test_eval/_summary/comparison_box_iou.png`
+- 시각화 그래프: ![시각화 그래프](https://github.com/user-attachments/assets/5136b268-ef09-41a3-87a2-de8896b1c451)
 
 ## 핵심 수치
 
