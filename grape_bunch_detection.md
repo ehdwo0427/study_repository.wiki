@@ -123,3 +123,4 @@ Text prompt 기반으로 빠르게 bbox 탐지를 확인했다.
 - [YOLO Model Comparison Summary](deepvisions-YOLO-Model-Comparison-Summary): 이전 YOLO 계열 실험 전체를 해석하는 기준 문서
 - [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406): 실제로 후속 비교 대상으로 좁혀진 YOLO baseline 정리
 - [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407): Grounding DINO와 YOLO Top3를 같은 test set에서 비교한 문서
+- [SAM3 vs Fine-tuned YOLO on Drone Imagery](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery): SAM3 zero-shot과 fine-tuned YOLO를 정량 비교한 문서

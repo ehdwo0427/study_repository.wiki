@@ -23,6 +23,7 @@ AI 기반 데스크테리어 추천 서비스
 - [YOLO Model Comparison Summary](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-YOLO-Model-Comparison-Summary)
 - [YOLO Baseline Top3 비교 요약](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-yolo_baseline_top3_summary_20260406)
 - [Grounding DINO vs YOLO Top3 비교 요약](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-grounding_dino_vs_yolo_summary_20260407)
+- [SAM3 vs Fine-tuned YOLO](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery)
 
 ---
 

@@ -18,6 +18,7 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 | **SAM2** | 감지된 객체의 정밀 마스크 생성 | [OnTheTop](OnTheTop) |
 | **SDXL & Inpainting** | 사용자 이미지에 새로운 아이템 생성 & 합성 | [OnTheTop](OnTheTop) |
 | **YOLO, SAHI** | 드론 이미지에서 소규모 객체 탐지 | [포도밭 병해충 탐지](https://github.com/ehdwo0427/study_repository/wiki/포도밭-병해충-탐지-및-수확량-예측) |
+| **SAM3** | Foundation segmentation 모델 검증 & mask 라벨링 | [SAM3 vs YOLO 비교](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery) |
 
 ---
 
@@ -38,12 +39,14 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 - [YOLO Model Comparison Summary](deepvisions-YOLO-Model-Comparison-Summary)
 - [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406)
 - [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407)
+- [SAM3 vs Fine-tuned YOLO on Drone Imagery](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery)
 
 추천 읽기 순서:
 1. [포도 수확량 예측 프로젝트](grape_bunch_detection)
 2. [YOLO Model Comparison Summary](deepvisions-YOLO-Model-Comparison-Summary)
 3. [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406)
 4. [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407)
+5. [SAM3 vs Fine-tuned YOLO on Drone Imagery](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery)
 
 ---
 
