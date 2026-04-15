@@ -70,4 +70,4 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 
 - **GitHub**: [@ehdwo0427](https://github.com/ehdwo0427)
 - **Email**: ehdwo0427@naver.com
-- **포트폴리오**: [포트폴리오](https://github.com/ehdwo0427/study_repository/blob/main/이동재_포트폴리오.pdf)
+- **포트폴리오**: [포트폴리오](https://github.com/ehdwo0427/study_repository/blob/2e1aec095edd79272258a5492cbd42a310072c31/%E1%84%8B%E1%85%B5%E1%84%83%E1%85%A9%E1%86%BC%E1%84%8C%E1%85%A2_%E1%84%91%E1%85%A9%E1%84%90%E1%85%B3%E1%84%91%E1%85%A9%E1%86%AF%E1%84%85%E1%85%B5%E1%84%8B%E1%85%A9.pdf)
