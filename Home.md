@@ -40,6 +40,7 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 - [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406)
 - [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407)
 - [SAM3 vs Fine-tuned YOLO on Drone Imagery](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery)
+- [드론 포도송이 탐지 — 학습 변천사 (Progression)](Drone-Detection-Progression-2026-04)
 
 추천 읽기 순서:
 1. [포도 수확량 예측 프로젝트](grape_bunch_detection)
@@ -47,6 +48,7 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 3. [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406)
 4. [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407)
 5. [SAM3 vs Fine-tuned YOLO on Drone Imagery](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery)
+6. [드론 포도송이 탐지 — 학습 변천사 (Progression)](Drone-Detection-Progression-2026-04) ← *현재까지의 모든 단계가 한 흐름으로 정리된 결산 문서*
 
 ---
 
