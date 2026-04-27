@@ -30,8 +30,10 @@
 |---|---|
 | 평가셋 | 드론 test split 29장, GT bbox 363개 |
 | 주 metric | **mAP50-95** (단일 IoU만으로는 박스 품질 차이를 못 잡음) |
-| 현재 best | yolov8m + (open ∪ drone×100) mixed 학습, **mAP50-95 = 0.286** |
-| 진행 중 | yolo11m → yolo11l → imgsz 1536 (직교 축으로 capacity와 해상도 효과 측정) |
+| 현재 best | yolov8m + (open ∪ drone×100) mixed 학습, **mAP50-95 = 0.286** (S2) |
+| Stage A 결과 | yolo11m@1280 → mAP50-95 = 0.257 (**−0.029, 빗나감**) |
+| Stage B2 결과 | yolo11m@1536 → mAP50-95 = 0.251 (**−0.035, 빗나감**) |
+| 시사점 | "더 큰 모델/더 큰 입력" 축은 64장 train data에서는 효과 없음. 데이터 축으로 다음 시도 전환 |
 
 > 변천사 차트는 별도 첨부.
 > 이미지 placeholder: `[progression_chart.png]` — *직접 추가 예정*
@@ -53,8 +55,8 @@
 | S2-aux | + SAM3 mask로 박스 refine | 다양 | ↓ | recall ↑이지만 mAP50-95 ↓ (라벨 스타일 충돌) |
 | S2-aux | + base/TTA/SAHI/WBF 앙상블 | 0.576 | **0.216** | single 모델 미만 |
 | **A** | **모델만 yolov8m → yolo11m** | 0.595 | **0.257** | **빗나감** (이유는 아래 해석) |
-| B1 | + yolo11m → yolo11l (capacity ↑) | — | — | 진행 예정 |
-| B2 | + imgsz 1280 → 1536 (해상도 ↑) | — | — | 진행 예정 |
+| B1 | + yolo11m → yolo11l (capacity ↑) | — | — | 보류 (A/B2 결과 보고 결정) |
+| **B2** | **+ imgsz 1280 → 1536 (해상도 ↑)** | 0.548 | **0.251** | **빗나감** (이유는 아래 해석) |
 
 > 이미지 placeholder: `[stage_chart_grouped.png]` — *Stage별 mAP 비교 차트*
 
@@ -221,6 +223,66 @@ manifest의 같은 라인을 100번 적어놓으면 처음에는 "동일 이미�
 
 ---
 
+### S2 → B2: 입력 해상도 변경 (imgsz 1280 → 1536)
+
+**왜 시도했나?** drone bbox 분포 분석 결과 norm area median 0.0016 (1280px 기준 ~50×80px). 작은 송이가 다수다. 입력 해상도를 ↑하면 작은 송이 detection이 회복될 거라 기대.
+
+**설정 변경:**
+
+| 항목 | Stage A | Stage B2 |
+|---|---|---|
+| 모델 | yolo11m | yolo11m (동일) |
+| 데이터/aug | mixed (open ∪ drone×100) | 동일 |
+| **imgsz** | 1280 | **1536** (↑) |
+| BATCH | 8 | 4 (해상도↑로 메모리↑) |
+| patience | 10 | **15** (Stage A 회고 반영, 더 길게) |
+| epochs | 50 | 50 |
+
+**결과:** mAP50-95 0.286 (S2 best) → **0.251**. **또 빗나감.** Stage A보다 더 떨어짐.
+
+**training log 관찰:**
+
+| epoch | mAP50-95 (val) | 해석 |
+|---|---:|---|
+| 1 | 0.269 | 시작 |
+| 5 | 0.301 | warmup 후 도달 |
+| **10** | **0.303** ⭐ | val 최고점 |
+| 13 | 0.303 | plateau |
+| 25 | 0.280 (early-stop) | 하강 후 stop |
+
+val 기준으로는 epoch 10 부근이 best였는데, **test split 평가에서는 0.251**. 이건 두 split 사이 분포가 다르거나, val 18장이 너무 적어 selection이 noisy하다는 신호.
+
+**왜 빗나갔나? — 단순 "해상도 ↑"가 답이 아닌 이유**
+
+| 가설 | 근거 |
+|---|---|
+| 1. **train/test 분포 미스매치** | val 18장에서 best였던 weights가 test 29장에서는 underperform. 두 split이 동질적이지 않음 |
+| 2. **데이터 부족 + 큰 입력** | drone train 64장만 있는데 입력 해상도↑ → 모델이 과한 detail에 fit하면서 일반화 떨어짐 |
+| 3. **mosaic 효과 약화** | imgsz↑ + BATCH↓ (8→4) → 한 step에서 모델이 보는 이미지 수↓ → mosaic의 다양성 효과↓ |
+| 4. **Recall 급락** | P 0.668 → 0.718 (↑), R 0.493 → **0.399** (↓). 모델이 confident할 때만 예측 → 놓치는 송이↑ |
+
+가장 의심스러운 건 **3, 4번 조합**. 해상도가 크면 한 송이가 더 많은 픽셀로 보여 confident detection은 늘지만, batch가 줄어 학습 다양성이 떨어지면서 robust한 recall은 떨어지는 trade-off.
+
+---
+
+### Stage A + B2 종합 해석 — 두 가설 모두 빗나간 의미
+
+| 시도 | 변경 축 | mAP50-95 변화 | 결론 |
+|---|---|---:|---|
+| Stage A | 모델 architecture (yolov8m → yolo11m) | -0.029 | 신형이 *우리 도메인*에 약함 |
+| Stage B2 | 입력 해상도 (1280 → 1536) | -0.035 | 해상도↑가 효과 없음 |
+| **공통** | — | — | **모델/입력 축은 막혔다** |
+
+**현재 가설:** drone 64장의 정보량이 진짜 ceiling. **모델/해상도 같은 "표현력 ↑" 축은 데이터가 받쳐주지 않으면 오히려 overfit/noise**. 의미 있는 다음 도약은:
+- **데이터 측면**: drone 데이터를 더 라벨링 (현실적이지만 비용 큼) 또는 oversample 비율 sweep (×50/×200)
+- **라벨 형식**: OBB(rotated detection)로 박스 정보를 더 활용
+- **학습 schedule**: epochs↑ + patience↑로 yolo11m이 더 멀리 가는지 확인 (가능성 낮음)
+
+**Stage B1 (yolo11l) 재평가:** 
+> A/B2 패턴이 "더 큰 모델/해상도 = 음수"라면, B1 (yolo11l, 더 큰 모델)도 같은 결과 가능성 높음. 하지만 변천사 완성 + 가설의 명확한 반증을 위해 한 번은 돌릴 가치 있음. **음수 결과도 데이터다.**
+
+---
+
 ## 회고: 무엇을 잘하고 무엇을 놓쳤나
 
 ### 잘했다고 생각하는 것
@@ -237,8 +299,9 @@ manifest의 같은 라인을 100번 적어놓으면 처음에는 "동일 이미�
 | # | 결정 | 무엇이 잘못됐나 |
 |---|---|---|
 | 1 | batch를 한 번에 16까지 키움 | 시스템 한계점 초과 → 학습 도중 시스템 다운. 8 → 12 → 16 단계적이 맞았음 |
-| 2 | yolo11m에 yolov8m과 같은 patience 사용 | 새 모델은 다른 학습 곡선. patience를 더 길게 두고 곡선 보고 결정했어야 |
+| 2 | yolo11m에 yolov8m과 같은 patience 사용 | 새 모델은 다른 학습 곡선. patience를 더 길게 두고 곡선 보고 결정했어야 (B2에서는 patience=15로 반영) |
 | 3 | S2-aux SAM3 refine 결과 분석에 시간을 덜 썼음 | "라벨 스타일 호환성" 문제를 더 빨리 알았다면 비슷한 후처리 시도 반복 안 해도 됐음 |
+| 4 | A/B2 모두 "더 키우기" 축이라 과적합 위험 동시에 부담 | 모델 capacity↑(A)와 입력 해상도↑(B2)가 둘 다 train data 64장이 받쳐주지 않으면 효과 없음. 한쪽이 빗나간 시점에 다른 쪽 가설을 재검토했어야 |
 
 ---
 
@@ -263,12 +326,13 @@ manifest의 같은 라인을 100번 적어놓으면 처음에는 "동일 이미�
 
 | 후보 | 변경 축 | 가설 | 우선순위 |
 |---|---|---|---|
-| yolo11l | capacity ↑ | 더 큰 모델로 추가 capacity 활용 | 높음 (B1로 진행) |
-| imgsz 1536 | 해상도 ↑ | 작은 송이 detection 회복 | 높음 (B2로 진행) |
-| epochs 100 + patience 20 | 학습 시간 ↑ | yolo11m이 더 멀리 가면 회복할까 | 중간 |
-| RT-DETR | architecture family | CNN과 다른 inductive bias로 일반화 검증 | 중간 |
+| yolo11l (B1) | capacity ↑ | 더 큰 모델로 추가 capacity 활용 | 중간 (A/B2가 음수였지만 변천사 완성을 위해 한 번은 돌려봄) |
+| ~~imgsz 1536 (B2)~~ | ~~해상도 ↑~~ | ~~작은 송이 detection 회복~~ | ~~빗나감~~ (mAP50-95 0.286 → 0.251, 위 해석 단락 참고) |
+| **drone oversample ×50 / ×200** | **data sampling 비율** | **A/B2 음수 결과 → 데이터 축이 더 효과적일 가능성. ×100이 최적인지 ablation** | **높음 (다음 우선)** |
+| **drone 데이터 추가 라벨링** | data 절대량 ↑ | 64장 → 128장 등. 정보 ceiling 자체를 올림 | **높음 (현실적이면)** |
 | OBB (rotated) | 라벨 형식 | 송이의 63%가 세로 길쭉, OBB tight fit | 중간 (라벨 변환 비용) |
-| drone oversample ×50 / ×200 | data sampling 비율 | 현재 ×100이 최적인지 검증 | 낮음 |
+| epochs 100 + patience 20 | 학습 시간 ↑ | yolo11m이 더 멀리 가면 회복할까 | 낮음 (B2의 patience=15에서도 회복 못 함, 가능성 작음) |
+| RT-DETR | architecture family | CNN과 다른 inductive bias로 일반화 검증 | 낮음 (model 축이 막힌 상황에서 추가 model 시도 우선순위↓) |
 
 ---
 
