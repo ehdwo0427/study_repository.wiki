@@ -25,6 +25,7 @@ AI 기반 데스크테리어 추천 서비스
 - [Grounding DINO vs YOLO Top3 비교 요약](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-grounding_dino_vs_yolo_summary_20260407)
 - [SAM3 vs Fine-tuned YOLO](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery)
 - [드론 포도송이 탐지 — 학습 변천사 (2026-04)](Drone-Detection-Progression-2026-04)
+- [드론 포도 수확량 예측 — 파이프라인 (2026-05)](Drone-Yield-Prediction-Pipeline-2026-05)
 
 ### 야생동물 탐지 — RPi 엣지 배포
 포도밭 침입 탐지 (5종 multi-class · 라즈베리파이 4 실시간)
