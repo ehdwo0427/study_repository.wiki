@@ -19,6 +19,8 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 | **SDXL & Inpainting** | 사용자 이미지에 새로운 아이템 생성 & 합성 | [OnTheTop](OnTheTop) |
 | **YOLO, SAHI** | 드론 이미지에서 소규모 객체 탐지 | [포도밭 병해충 탐지](https://github.com/ehdwo0427/study_repository/wiki/포도밭-병해충-탐지-및-수확량-예측) |
 | **SAM3** | Foundation segmentation 모델 검증 & mask 라벨링 | [SAM3 vs YOLO 비교](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery) |
+| **YOLO11n + ncnn FP16** | 라즈베리파이 4 엣지 실시간 추론 (5종 야생동물) | [야생동물 탐지 - RPi 엣지 배포](Vineyard-Wildlife-Guard-on-RPi-Edge) |
+| **picamera2 + OpenCV** | RPi 카메라 실시간 캡처 + bbox annotation | [야생동물 탐지 - RPi 엣지 배포](Vineyard-Wildlife-Guard-on-RPi-Edge) |
 
 ---
 
@@ -49,6 +51,29 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 4. [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407)
 5. [SAM3 vs Fine-tuned YOLO on Drone Imagery](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery)
 6. [드론 포도송이 탐지 — 학습 변천사 (Progression)](Drone-Detection-Progression-2026-04) ← *현재까지의 모든 단계가 한 흐름으로 정리된 결산 문서*
+
+---
+
+### 🦌 야생동물 탐지 — Raspberry Pi 4 엣지 배포
+**2026.04 ~ 진행중** | 📊 [상세 기록](Vineyard-Wildlife-Guard-on-RPi-Edge)
+
+✨ 포도밭 침입 야생동물(노루·멧돼지·오소리·너구리·조류) **5종 multi-class fine-tune → 라즈베리파이 4 엣지 실시간 검출**까지 가져가는 풀스택 ML 배포
+
+> 위의 [포도밭 병해충 탐지](https://github.com/ehdwo0427/study_repository/wiki/포도밭-병해충-탐지-및-수확량-예측)와 같은 도메인(스마트 포도밭)이지만, 포트폴리오상 **드론 정밀 탐지**와 **엣지 디바이스 실시간 운용**이 별개 기술 스택이라 분리 기록.
+
+핵심 질문:
+- CPU-only 라즈베리파이 4에서 5종 multi-class YOLO를 5 FPS 이상 실시간으로 돌릴 수 있는가
+- ncnn / ONNX / TFLite / TensorRT 중 ARM 환경에 진짜 맞는 백엔드는 어떤 것인가
+- INT8 양자화를 시도했을 때 어디서 무엇이 무너지고 어떻게 진단해야 하는가
+- 정확도와 FPS의 trade-off에서 데모용 deployment 결정 기준은 무엇인가
+
+관련 문서 바로가기:
+- [야생동물 탐지 — RPi 엣지 배포 (메인)](Vineyard-Wildlife-Guard-on-RPi-Edge) — 학습·변환·양자화 트러블슈팅·MVP 종합 기록
+
+추천 읽기 순서:
+1. [야생동물 탐지 — RPi 엣지 배포](Vineyard-Wildlife-Guard-on-RPi-Edge) ← *현재까지의 의사결정·실패 사례·학습이 한 흐름으로 정리된 결산 문서*
+
+> 추후 다음 deep-dive 문서로 분리 예정 — multi-class 학습 변천사 / INT8 양자화 진단 / 카메라 실시간 파이프라인 / Jetson·RPi5 비교 등
 
 ---
 
