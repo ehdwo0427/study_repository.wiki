@@ -30,7 +30,7 @@ quantize_static(
 
 ## 진단 — 4가지 원인 후보
 
-<!-- IMAGE HERE: images/wildlife/int8_failure_causes.png  (INT8 망가진 4가지 원인 다이어그램) -->
+![INT8 failure — 4 root causes](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/int8_failure_causes.png)
 
 
 ### 1. Calibration 전처리 ≠ 추론 전처리
@@ -87,7 +87,7 @@ quantize_static(
 
 ### 결과
 
-<!-- IMAGE HERE: images/wildlife/quant_v1_v2_compare.png  (FP16 baseline vs INT8 v1 vs v2, 320·640 mAP 변화 막대그래프) -->
+![INT8 Quantization v1 vs v2 (320 / 640)](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/quant_v1_v2_compare.png)
 
 | imgsz | v1 | v2 | 변화 |
 | :--- | :--- | :--- | :--- |

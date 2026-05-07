@@ -41,7 +41,7 @@
 
 ## 결과 (test split 기준)
 
-<!-- IMAGE HERE: images/wildlife/imgsz_tradeoff.png  (imgsz 320 vs 640: FPS와 mAP를 나란히 비교한 막대그래프) -->
+![imgsz=320 vs 640 (FPS / mAP)](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/imgsz_tradeoff.png)
 
 | imgsz | mAP50 | mAP50-95 | 비고 |
 | :--- | :--- | :--- | :--- |
@@ -52,7 +52,7 @@
 
 ## 종별 mAP 분포
 
-<!-- IMAGE HERE: images/wildlife/per_class_map.png  (종별 mAP 막대그래프, bird가 가장 약점인 점 강조) -->
+![Per-class mAP (320 vs 640) — bird is weakest](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/per_class_map.png)
 
 5종이라고 다 같은 난이도가 아니었습니다. test mAP50-95 기준으로:
 

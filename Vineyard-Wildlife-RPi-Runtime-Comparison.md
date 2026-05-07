@@ -30,7 +30,7 @@ ARM에서 진짜 후보는 **torch / onnxruntime / ncnn** 3개로 좁혀졌습�
 
 ## 결과 (imgsz=320)
 
-<!-- IMAGE HERE: images/wildlife/backend_fps_map.png  (백엔드별 FPS 막대 + mAP 라인의 dual-axis 그래프) -->
+![Backend Comparison on RPi 4 (FPS bars + mAP line)](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/backend_fps_map.png)
 
 | 백엔드 | FPS | mAP50-95 | 모델 크기 | 비고 |
 | :--- | :--- | :--- | :--- | :--- |

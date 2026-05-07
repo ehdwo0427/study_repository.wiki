@@ -18,7 +18,6 @@
 
 ## 프로젝트 한눈에 보기
 
-<!-- IMAGE TEST: pipeline_overview.png (raw URL 렌더링 테스트용) -->
 ![Edge ML Pipeline](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/pipeline_overview.png)
 
 이 프로젝트는 포도밭에 침입하는 야생동물(노루·멧돼지·오소리·너구리·조류) 5종을 라즈베리파이 4에서 실시간으로 탐지하는 것을 목표로 하고 있습니다.
@@ -85,7 +84,7 @@
 
 ## 기술 검토 요약
 
-<!-- IMAGE HERE: images/wildlife/tradeoff_summary.png  (백엔드×imgsz FPS-mAP 산점도, "왜 ncnn FP16 320을 골랐는가" 한 장 요약) -->
+![Backend × imgsz Trade-off](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/tradeoff_summary.png)
 
 ### 추론 백엔드 비교 (yolo11n multi-class, imgsz 320 기준)
 

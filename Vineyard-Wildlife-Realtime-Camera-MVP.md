@@ -61,7 +61,7 @@ TSV 로그도 같은 정보를 머신 파싱 가능한 포맷으로 남깁니다
 - 박스 위치 정확
 - annotation 파이프라인 정상 확인
 
-<!-- IMAGE HERE: images/wildlife/live_test_compare.png  (1차 vs 2차 라이브 테스트 — FPS, 추론 latency, 검출 수 비교) -->
+![Live Test — 1st (ceiling) vs 2nd (fan in view)](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/live_test_compare.png)
 
 ### 라이브 1차 — 서버실 천장 (단색 벽)
 
@@ -103,7 +103,7 @@ TSV 로그도 같은 정보를 머신 파싱 가능한 포맷으로 남깁니다
 
 ## 데모 전 보완 카드
 
-<!-- IMAGE HERE: images/wildlife/bird_fp_distribution.png  (bird FP confidence 분포 + conf=0.5/0.7/0.8 임계값 라인) -->
+![Bird FP confidence distribution + threshold options](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/bird_fp_distribution.png)
 
 | 카드 | 효과 | 비용 |
 | :--- | :--- | :--- |
