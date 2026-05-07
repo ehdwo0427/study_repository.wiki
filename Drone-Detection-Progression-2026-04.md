@@ -336,6 +336,38 @@ val 기준으로는 epoch 10 부근이 best였는데, **test split 평가에서�
 
 ---
 
+## 후속 작업 (2026-05 업데이트)
+
+위 "다음 시도 후보"의 데이터 축 (oversample sweep, fair chain w/ wgisd 사전학습) 모두 진행한 결과 → **detection axis 전부 plateau 확정** (mAP50-95 ≈ 0.286 ± 0.008, noise 수준). 미세 튜닝 시도 종료.
+
+대신 **새 axis (segmentation → 면적 → 무게 회귀)** 로 전환해 수확량 예측 파이프라인 구축으로 넘어감.
+
+### Fair chain 4-way 검증 결과 (Plateau 확정)
+
+| 모델 | mAP50-95 | mixed-best 대비 |
+|---|---|---|
+| yolov8m mixed-best (이 문서 S2) | 0.286 | baseline |
+| yolo11m fair-chain (wgisd→mixed) | **0.291** | +0.005 (noise) |
+| yolo11l fair-chain | 0.284 | −0.002 |
+| yolo26m fair-chain | 0.283 | −0.003 |
+
+→ 4 모델 모두 0.286 ± 0.008 안에 수렴. **architecture / capacity axis는 도약 가능성 없음 공식 확인.**
+
+### 후속 문서
+
+| 주제 | 위치 |
+|---|---|
+| **수확량 예측 파이프라인 구축** (segmentation, GSD, 합성, end-to-end) | [드론 포도 수확량 예측 — 파이프라인 (2026-05)](Drone-Yield-Prediction-Pipeline-2026-05) |
+
+후속 문서 핵심 내용:
+- Detection plateau 후 axis 전환 의사결정
+- YOLO + SAM3 mask 파이프라인 + 4단계 overlap 후처리
+- 기둥/와이어 reference로 GSD calibration
+- 합성 vineyard 데이터 (copy-paste vs diffusion 비교)
+- 도메인별 detector winner 차이 (드론 top-down vs 측면 시점)
+
+---
+
 ## 참고
 
 | 주제 | 위치 |
@@ -346,5 +378,6 @@ val 기준으로는 epoch 10 부근이 best였는데, **test split 평가에서�
 | YOLO baseline 모델 selection 근거 | [YOLO Baseline Top3 비교 요약](deepvisions-yolo_baseline_top3_summary_20260406) |
 | 다른 detector family와의 비교 | [Grounding DINO vs YOLO Top3 비교 요약](deepvisions-grounding_dino_vs_yolo_summary_20260407) |
 | SAM3 vs YOLO 정량 비교 (S2-aux SAM3 refine 단락의 출발점) | [SAM3 vs Fine-tuned YOLO on Drone Imagery](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery) |
+| **후속 — 수확량 예측 파이프라인** | [Drone Yield Prediction Pipeline 2026-05](Drone-Yield-Prediction-Pipeline-2026-05) |
 
 > 이미지 placeholder: `[progression_chart.png]`, `[stage_chart_grouped.png]`, `[yolo11m_per_epoch.png]` — *직접 추가 예정*
