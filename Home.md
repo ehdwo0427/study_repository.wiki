@@ -65,15 +65,21 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 - CPU-only 라즈베리파이 4에서 5종 multi-class YOLO를 5 FPS 이상 실시간으로 돌릴 수 있는가
 - ncnn / ONNX / TFLite / TensorRT 중 ARM 환경에 진짜 맞는 백엔드는 어떤 것인가
 - INT8 양자화를 시도했을 때 어디서 무엇이 무너지고 어떻게 진단해야 하는가
-- 정확도와 FPS의 trade-off에서 데모용 deployment 결정 기준은 무엇인가
+- 정확도와 FPS의 trade-off에서 deployment 결정 기준은 무엇인가
 
 관련 문서 바로가기:
-- [야생동물 탐지 — RPi 엣지 배포 (메인)](Vineyard-Wildlife-Guard-on-RPi-Edge) — 학습·변환·양자화 트러블슈팅·MVP 종합 기록
+- [야생동물 탐지 — RPi 엣지 배포 (메인)](Vineyard-Wildlife-Guard-on-RPi-Edge)
+- [5종 multi-class 학습 변천사](Vineyard-Wildlife-Multiclass-Training)
+- [RPi 4 추론 백엔드 비교 (torch / ONNX / ncnn)](Vineyard-Wildlife-RPi-Runtime-Comparison)
+- [INT8 양자화 진단](Vineyard-Wildlife-INT8-Quantization-Diagnosis)
+- [카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP)
 
 추천 읽기 순서:
-1. [야생동물 탐지 — RPi 엣지 배포](Vineyard-Wildlife-Guard-on-RPi-Edge) ← *현재까지의 의사결정·실패 사례·학습이 한 흐름으로 정리된 결산 문서*
-
-> 추후 다음 deep-dive 문서로 분리 예정 — multi-class 학습 변천사 / INT8 양자화 진단 / 카메라 실시간 파이프라인 / Jetson·RPi5 비교 등
+1. [야생동물 탐지 — RPi 엣지 배포 (메인)](Vineyard-Wildlife-Guard-on-RPi-Edge) ← *전체 흐름·의사결정 결산 문서*
+2. [5종 multi-class 학습 변천사](Vineyard-Wildlife-Multiclass-Training)
+3. [RPi 4 추론 백엔드 비교](Vineyard-Wildlife-RPi-Runtime-Comparison)
+4. [INT8 양자화 진단](Vineyard-Wildlife-INT8-Quantization-Diagnosis)
+5. [카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP) ← *학습 mAP가 현장에서 어떻게 드러나는지*
 
 ---
 

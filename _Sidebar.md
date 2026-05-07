@@ -29,7 +29,11 @@ AI 기반 데스크테리어 추천 서비스
 ### 야생동물 탐지 — RPi 엣지 배포
 포도밭 침입 탐지 (5종 multi-class · 라즈베리파이 4 실시간)
 
-- [프로젝트 메인 (의사결정 + 양자화 트러블슈팅 + MVP)](Vineyard-Wildlife-Guard-on-RPi-Edge)
+- [프로젝트 메인](Vineyard-Wildlife-Guard-on-RPi-Edge)
+- [5종 multi-class 학습 변천사](Vineyard-Wildlife-Multiclass-Training)
+- [RPi 4 추론 백엔드 비교](Vineyard-Wildlife-RPi-Runtime-Comparison)
+- [INT8 양자화 진단](Vineyard-Wildlife-INT8-Quantization-Diagnosis)
+- [카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP)
 
 ---
 
