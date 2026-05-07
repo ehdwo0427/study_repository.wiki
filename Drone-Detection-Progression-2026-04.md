@@ -35,8 +35,8 @@
 | Stage B2 결과 | yolo11m@1536 → mAP50-95 = 0.251 (**−0.035, 빗나감**) |
 | 시사점 | "더 큰 모델/더 큰 입력" 축은 64장 train data에서는 효과 없음. 데이터 축으로 다음 시도 전환 |
 
-> 변천사 차트는 별도 첨부.
-> 이미지 placeholder: `[progression_chart.png]` — *직접 추가 예정*
+![변천사 mAP50 / mAP50-95 line chart](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/detection-2026-04/progression_chart.png)
+*Stage별 mAP50 (좌) 및 mAP50-95 (우) 변천. S2 (mixed-best) 가 정점, A/B2는 빗나감*
 
 ---
 
@@ -58,7 +58,8 @@
 | B1 | + yolo11m → yolo11l (capacity ↑) | — | — | 보류 (A/B2 결과 보고 결정) |
 | **B2** | **+ imgsz 1280 → 1536 (해상도 ↑)** | 0.548 | **0.251** | **빗나감** (이유는 아래 해석) |
 
-> 이미지 placeholder: `[stage_chart_grouped.png]` — *Stage별 mAP 비교 차트*
+![Stage 그룹별 mAP 막대 비교](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/detection-2026-04/stage_grouped_bars.png)
+*Baseline / Augmentation / Data mix / SAM3 refine / Model-Resolution / Ensemble 6 그룹별 mAP50, mAP50-95 비교*
 
 ---
 
@@ -252,6 +253,9 @@ manifest의 같은 라인을 100번 적어놓으면 처음에는 "동일 이미�
 
 val 기준으로는 epoch 10 부근이 best였는데, **test split 평가에서는 0.251**. 이건 두 split 사이 분포가 다르거나, val 18장이 너무 적어 selection이 noisy하다는 신호.
 
+![yolo11m@1280 vs @1536 epoch별 val mAP + test 결과](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/detection-2026-04/epoch_trajectory.png)
+*A (yolo11m@1280) 와 B2 (yolo11m@1536) 의 val mAP50-95 추이. 회색 점선 = mixed-best (S2) test 기준점. val 정점이 test에서 재현 안 됨*
+
 **왜 빗나갔나? — 단순 "해상도 ↑"가 답이 아닌 이유**
 
 | 가설 | 근거 |
@@ -380,4 +384,14 @@ val 기준으로는 epoch 10 부근이 best였는데, **test split 평가에서�
 | SAM3 vs YOLO 정량 비교 (S2-aux SAM3 refine 단락의 출발점) | [SAM3 vs Fine-tuned YOLO on Drone Imagery](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery) |
 | **후속 — 수확량 예측 파이프라인** | [Drone Yield Prediction Pipeline 2026-05](Drone-Yield-Prediction-Pipeline-2026-05) |
 
-> 이미지 placeholder: `[progression_chart.png]`, `[stage_chart_grouped.png]`, `[yolo11m_per_epoch.png]` — *직접 추가 예정*
+## 부록 — 보조 차트
+
+### 각 변경 축이 mAP50-95 에 끼친 효과
+
+![각 변경 축의 Δ mAP50-95](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/detection-2026-04/axis_effects.png)
+*양수 = 개선, 음수 = 하락. 강한 aug (+0.07) 이 가장 큰 단일 도약, SAM3 mask refine 과 architecture/resolution↑ 변경은 모두 음수*
+
+### Recall × mAP50-95 산점도 (Stage 그룹별)
+
+![PR scatter — Stage 위치](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/detection-2026-04/pr_scatter.png)
+*그룹별 색상으로 각 Stage 위치 표시. mixed-best (data mix) 가 우측 상단 (high R, high mAP)*
