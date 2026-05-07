@@ -6,7 +6,7 @@
 
 포도밭 침입 야생동물(노루·멧돼지·오소리·너구리·조류) 탐지 모델을 **학습 → 변환 → 라즈베리파이 4에서 실시간 운용**까지 가져가는 과정의 기록. 결과 숫자보다 **"왜 이 길로 갔고, 어디서 안 됐고, 어떻게 우회했는가"** 에 무게.
 
-> 회사 프로젝트(deepvisions)지만 개인 학습 관점에서 정리. 코드/데이터는 [vineyard-wildlife-guard 레포](https://github.com/deepvisions-tech/vineyard-wildlife-guard) 참조.
+> 회사 프로젝트(deepvisions)지만 개인 학습 관점에서 정리.
 
 ## 한 줄 요약
 
@@ -261,9 +261,6 @@ INT8 calibration을 RPi에서 하다가 OOM 의심으로 재부팅됨. **dev(64G
 ---
 
 ## 관련 자료
-
-- 코드 레포: [github.com/deepvisions-tech/vineyard-wildlife-guard](https://github.com/deepvisions-tech/vineyard-wildlife-guard) (브랜치: `feat/roe-deer-training`)
-- Notion 작업 일지: 사내 모델 개발 페이지 (회사 워크스페이스)
 - 데이터 출처: [한국도로공사 EX 포털](https://data.ex.co.kr/) datasetId 868·870·872·867·873
 - 사용 라이브러리: ultralytics 8.4.32 / 8.4.36, onnxruntime 1.24.4, ncnn 1.0.20260114, picamera2
 
