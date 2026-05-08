@@ -66,6 +66,27 @@
 
 **bird가 가장 noisy하다는 점**이 카메라 MVP에서 실내 선풍기 false positive로 그대로 드러났습니다 ([카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP) 참고).
 
+## 종별 검출 예시 (Before / After)
+
+학습된 모델로 test 이미지에서 종별 2장씩 추론한 결과입니다. 좌측이 원본, 우측이 bbox + class · confidence 그려진 결과.
+
+### roe_deer (노루)
+![roe_deer before/after](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/detect_roe_deer_before_after.png)
+
+### wild_boar (멧돼지)
+![wild_boar before/after](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/detect_wild_boar_before_after.png)
+
+### badger (오소리)
+![badger before/after](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/detect_badger_before_after.png)
+
+### raccoon (너구리)
+![raccoon before/after](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/detect_raccoon_before_after.png)
+
+### bird (조류)
+![bird before/after](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/detect_bird_before_after.png)
+
+> 위 4종은 IR 카메라트랩 야간 이미지가 다수, bird만 주간 일반 카메라 이미지 비중이 큽니다. **이 분포 차이가 카메라 MVP에서 bird 클래스의 실내 false positive로 그대로 드러납니다** ([카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP) 참고).
+
 ## 시도했지만 실패한 것
 
 ### Multi-scale 학습

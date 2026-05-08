@@ -86,6 +86,13 @@ TSV 로그도 같은 정보를 머신 파싱 가능한 포맷으로 남깁니다
 | Bbox | `[407, 263, 550, 451]` 일관 (선풍기 머리 위치) |
 | Conf 분포 | 0.50 ~ 0.69 |
 
+### 실제 화면 비교 (1차 vs 2차)
+
+![Live 1st (ceiling, no detection) vs 2nd (fan misclassified as bird)](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/live_1st_vs_2nd_frames.png)
+
+> 좌측: 1차 — 단색 천장이라 검출 0건 (의도한 sanity).
+> 우측: 2차 — 선풍기 헤드를 `bird 0.50`으로 오인. 검출 박스가 모든 프레임에서 거의 같은 좌표에 일관되게 그려짐 (단순 1프레임 노이즈가 아니라 패턴화된 false positive).
+
 ## 핵심 발견 — bird 클래스 실내 false positive
 
 **흰색·은색 둥근 물체(선풍기 헤드)를 새로 잘못 인식.**
