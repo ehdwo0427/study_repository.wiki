@@ -54,17 +54,20 @@
 
 ![Per-class mAP (320 vs 640) — bird is weakest](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/per_class_map.png)
 
-5종이라고 다 같은 난이도가 아니었습니다. test mAP50-95 기준으로:
+5종이라고 다 같은 난이도가 아니었습니다. **RPi 4 + ncnn FP16, test split 2,484장** 실측 mAP50-95:
 
-| 종 | imgsz=320 mAP | imgsz=640 mAP | 노트 |
+| 종 | 320 mAP50-95 | 640 mAP50-95 | 비고 |
 | :--- | :--- | :--- | :--- |
-| roe_deer (노루) | 가장 높은 편 | 가장 높은 편 | 데이터량·다양성 양호 |
-| wild_boar (멧돼지) | 양호 | 양호 | — |
-| badger (오소리) | 중간 | 중간 | — |
-| raccoon (너구리) | 중간 | 중간 | IR 야간 비중 큼 |
-| **bird (조류)** | **0.617** | 양호 | **5종 중 최저, 실내 false positive 위험** |
+| roe_deer (노루) | 0.768 | **0.849** | 5종 중 최고. 학습 데이터 풍부 + 야간 IR 실루엣 또렷 |
+| wild_boar (멧돼지) | 0.679 | 0.749 | 야간 IR 비중 큼. 노루와 자세·실루엣 유사해 헷갈릴 여지 |
+| badger (오소리) | 0.704 | 0.784 | 저자세·짧은 다리. 작지만 형태 일관되어 안정적 |
+| raccoon (너구리) | **0.653** | 0.735 | 5종 중 320에서 최저. 야간 IR 잡음 + 너구리·오소리 외형 유사 |
+| bird (조류) | 0.617 | 0.744 | 작은 객체 비율 높음 — 320에서 가장 큰 폭 하락 (640 대비 -13%p). 실내 인공물(선풍기 등) false positive 위험 |
+| **all (5종 평균)** | **0.684** | **0.787** | 320 → 640: 평균 +10%p. raccoon·bird가 가장 큰 폭으로 향상 |
 
-**bird가 가장 noisy하다는 점**이 카메라 MVP에서 실내 선풍기 false positive로 그대로 드러났습니다 ([카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP) 참고).
+**한눈에 보기**: 데이터 풍부도(노루 > 멧돼지 ≈ 오소리 > 너구리 > 조류)와 mAP50-95 순위가 거의 일치. **bird만 320 ↔ 640 격차가 가장 큼** (작은 객체일수록 imgsz 영향이 크다는 일반 경향과 부합).
+
+**bird가 5종 중 가장 noisy**한 점이 카메라 MVP에서 실내 선풍기 false positive로 그대로 드러났습니다 ([카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP) 참고).
 
 ## 종별 검출 예시 (Before / After)
 
