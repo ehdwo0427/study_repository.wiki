@@ -36,6 +36,13 @@ AI 기반 데스크테리어 추천 서비스
 - [INT8 양자화 진단](Vineyard-Wildlife-INT8-Quantization-Diagnosis)
 - [카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP)
 
+### CCTV 자전거 경로 & 공회전 탐지 — 한동대학교 리빙랩
+캠퍼스 CCTV 4대 · 자전거 OCR + 차량 공회전 다중 신호
+
+- [프로젝트 메인](CCTV-Bike-Idle-Detection-Project)
+- [공회전 탐지 파이프라인 (2026-05)](CCTV-Idle-Detection-Pipeline-2026-05)
+- [후미등 분류기 3 모델 비교](CCTV-Brakelight-Classifier-3-Model-Comparison)
+
 ---
 
 ## AI Notes

@@ -21,6 +21,9 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 | **SAM3** | Foundation segmentation 모델 검증 & mask 라벨링 | [SAM3 vs YOLO 비교](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery) |
 | **YOLO11n + ncnn FP16** | 라즈베리파이 4 엣지 실시간 추론 (5종 야생동물) | [야생동물 탐지 - RPi 엣지 배포](Vineyard-Wildlife-Guard-on-RPi-Edge) |
 | **picamera2 + OpenCV** | RPi 카메라 실시간 캡처 + bbox annotation | [야생동물 탐지 - RPi 엣지 배포](Vineyard-Wildlife-Guard-on-RPi-Edge) |
+| **YOLO11 + ByteTrack** | CCTV 부감 시점 차량·사람·자전거 검출/추적 | [CCTV 자전거 경로 & 공회전 탐지](CCTV-Bike-Idle-Detection-Project) |
+| **EfficientNet-B0** | 차량 후미등 ON/OFF 이진 분류 (공회전 보조 신호) | [후미등 분류기 3 모델 비교](CCTV-Brakelight-Classifier-3-Model-Comparison) |
+| **시간축 상태기계** | CCTV 부감 시점에서 운전자 탑승 추정 (BoardingTracker) | [공회전 탐지 파이프라인](CCTV-Idle-Detection-Pipeline-2026-05) |
 
 ---
 
@@ -80,6 +83,29 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 3. [RPi 4 추론 백엔드 비교](Vineyard-Wildlife-RPi-Runtime-Comparison)
 4. [INT8 양자화 진단](Vineyard-Wildlife-INT8-Quantization-Diagnosis)
 5. [카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP) ← *학습 mAP가 현장에서 어떻게 드러나는지*
+
+---
+
+### 🚲 CCTV 자전거 경로 추적 & 차량 공회전 탐지 — 한동대학교 리빙랩
+**2026.05 ~ 진행중** | 📊 [상세 기록](CCTV-Bike-Idle-Detection-Project)
+
+✨ 캠퍼스 CCTV 4대 위에 두 가지 컴퓨터비전 시스템을 **같은 파이프라인 백본**으로 올리는 풀스택 추론·통합 파이프라인
+
+핵심 질문:
+- COCO 가중치가 부감 CCTV 시점에서 어디까지 통하고 어디서 무너지는가
+- 차내 운전자가 안 보이는 부감 시점에서 "탑승" 신호를 어떻게 만들어내는가
+- 학습 안 해도 되는 모듈과 합성 데이터가 유일한 모듈을 어떻게 분리하는가
+- 4 카메라 오프라인 batch 흐름에서 세션을 어떻게 잘라야 의미가 보존되는가
+
+관련 문서 바로가기:
+- [CCTV 자전거 경로 & 공회전 탐지 (메인)](CCTV-Bike-Idle-Detection-Project)
+- [공회전 탐지 파이프라인 — 다중 신호 + 상태기계 (2026-05)](CCTV-Idle-Detection-Pipeline-2026-05)
+- [후미등 ON/OFF 분류기 3 모델 비교](CCTV-Brakelight-Classifier-3-Model-Comparison)
+
+추천 읽기 순서:
+1. [CCTV 자전거 경로 & 공회전 탐지 (메인)](CCTV-Bike-Idle-Detection-Project) ← *전체 흐름·의사결정*
+2. [공회전 탐지 파이프라인](CCTV-Idle-Detection-Pipeline-2026-05) ← *boarding 상태기계 + idle 로직*
+3. [후미등 분류기 3 모델 비교](CCTV-Brakelight-Classifier-3-Model-Comparison) ← *3 모델 병렬 학습 + 도메인 갭*
 
 ---
 
