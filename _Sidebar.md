@@ -14,7 +14,7 @@
 ## 🚀 Projects (최신순)
 
 ### CCTV 자전거 경로 & 공회전 탐지 — 한동대학교 리빙랩
-**2026.05 ~** | @ Deepvisions
+**2026.05** **~** | @ Deepvisions
 캠퍼스 CCTV 4대 · 자전거 OCR + 차량 공회전 다중 신호
 
 - [프로젝트 메인](CCTV-Bike-Idle-Detection-Project)
@@ -22,7 +22,7 @@
 - [후미등 분류기 3 모델 비교](CCTV-Brakelight-Classifier-3-Model-Comparison)
 
 ### 야생동물 탐지 — RPi 엣지 배포
-**2026.04 ~** | @ Deepvisions
+**2026.04** **~** | @ Deepvisions
 포도밭 침입 탐지 (5종 multi-class · 라즈베리파이 4 실시간)
 
 - [프로젝트 메인](Vineyard-Wildlife-Guard-on-RPi-Edge)
@@ -32,11 +32,11 @@
 - [카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP)
 
 ### 포도밭 병해충 탐지 및 수확량 예측
-**2026.03 ~** | @ Deepvisions
+**2026.03** **~** | @ Deepvisions
 드론 이미지 기반 객체 탐지 + GSD calibration + 수확량 예측
 
 - [프로젝트 메인](https://github.com/ehdwo0427/study_repository/wiki/포도밭-병해충-탐지-및-수확량-예측)
-- [수확량 close-up 4장 + 3-Model (2026-05-19)](Drone-Yield-Prediction-Closeup-Test-2026-05-19) ← *최신*
+- [수확량 close-up 4장 + 3-Model (2026-05-19)](Drone-Yield-Prediction-Closeup-Test-2026-05-19)
 - [드론 포도 수확량 예측 — 파이프라인 (2026-05)](Drone-Yield-Prediction-Pipeline-2026-05)
 - [드론 포도송이 탐지 — 학습 변천사 (2026-04)](Drone-Detection-Progression-2026-04)
 - [SAM3 vs Fine-tuned YOLO](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery)
