@@ -4,30 +4,25 @@
 
 ---
 
-## Projects
+## 💼 About
 
-### OnTheTop
-AI 기반 데스크테리어 추천 서비스
+**[Deepvisions](https://www.deepvisions.co.kr) | AI Engineer**
+2026.03 ~ 재직중
 
-- [프로젝트 메인](OnTheTop)
-- [AI Wiki - 모델 선정 & 성능 최적화](OTT-AI-Wiki)
-- [AI Wiki New](OTT-AI-Wiki-new)
-- [AI 개발 타임라인](OTT-AI-Wiki#📅-개발-일정)
+---
 
-### 포도밭 병해충 탐지 및 수확량 예측
-드론 이미지 기반 객체 탐지 및 수확량 예측 실험
+## 🚀 Projects (최신순)
 
-- [프로젝트 메인](https://github.com/ehdwo0427/study_repository/wiki/포도밭-병해충-탐지-및-수확량-예측)
-- [포도 수확량 측정을 위한 Object Detection](grape_bunch_detection)
-- [포도 탐지를 위한 데이터 수집](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-포도탐지를-위한-데이터-수집)
-- [YOLO Model Comparison Summary](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-YOLO-Model-Comparison-Summary)
-- [YOLO Baseline Top3 비교 요약](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-yolo_baseline_top3_summary_20260406)
-- [Grounding DINO vs YOLO Top3 비교 요약](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-grounding_dino_vs_yolo_summary_20260407)
-- [SAM3 vs Fine-tuned YOLO](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery)
-- [드론 포도송이 탐지 — 학습 변천사 (2026-04)](Drone-Detection-Progression-2026-04)
-- [드론 포도 수확량 예측 — 파이프라인 (2026-05)](Drone-Yield-Prediction-Pipeline-2026-05)
+### CCTV 자전거 경로 & 공회전 탐지 — 한동대학교 리빙랩
+**2026.05 ~** | @ Deepvisions
+캠퍼스 CCTV 4대 · 자전거 OCR + 차량 공회전 다중 신호
+
+- [프로젝트 메인](CCTV-Bike-Idle-Detection-Project)
+- [공회전 탐지 파이프라인 (2026-05)](CCTV-Idle-Detection-Pipeline-2026-05)
+- [후미등 분류기 3 모델 비교](CCTV-Brakelight-Classifier-3-Model-Comparison)
 
 ### 야생동물 탐지 — RPi 엣지 배포
+**2026.04 ~** | @ Deepvisions
 포도밭 침입 탐지 (5종 multi-class · 라즈베리파이 4 실시간)
 
 - [프로젝트 메인](Vineyard-Wildlife-Guard-on-RPi-Edge)
@@ -36,12 +31,33 @@ AI 기반 데스크테리어 추천 서비스
 - [INT8 양자화 진단](Vineyard-Wildlife-INT8-Quantization-Diagnosis)
 - [카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP)
 
-### CCTV 자전거 경로 & 공회전 탐지 — 한동대학교 리빙랩
-캠퍼스 CCTV 4대 · 자전거 OCR + 차량 공회전 다중 신호
+### 포도밭 병해충 탐지 및 수확량 예측
+**2026.03 ~** | @ Deepvisions
+드론 이미지 기반 객체 탐지 + GSD calibration + 수확량 예측
 
-- [프로젝트 메인](CCTV-Bike-Idle-Detection-Project)
-- [공회전 탐지 파이프라인 (2026-05)](CCTV-Idle-Detection-Pipeline-2026-05)
-- [후미등 분류기 3 모델 비교](CCTV-Brakelight-Classifier-3-Model-Comparison)
+- [프로젝트 메인](https://github.com/ehdwo0427/study_repository/wiki/포도밭-병해충-탐지-및-수확량-예측)
+- [수확량 close-up 4장 + 3-Model (2026-05-19)](Drone-Yield-Prediction-Closeup-Test-2026-05-19) ← *최신*
+- [드론 포도 수확량 예측 — 파이프라인 (2026-05)](Drone-Yield-Prediction-Pipeline-2026-05)
+- [드론 포도송이 탐지 — 학습 변천사 (2026-04)](Drone-Detection-Progression-2026-04)
+- [SAM3 vs Fine-tuned YOLO](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery)
+- [Grounding DINO vs YOLO Top3 비교 요약](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-grounding_dino_vs_yolo_summary_20260407)
+- [YOLO Baseline Top3 비교 요약](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-yolo_baseline_top3_summary_20260406)
+- [YOLO Model Comparison Summary](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-YOLO-Model-Comparison-Summary)
+- [포도 탐지를 위한 데이터 수집](https://github.com/ehdwo0427/study_repository/wiki/deepvisions-포도탐지를-위한-데이터-수집)
+- [포도 수확량 측정을 위한 Object Detection](grape_bunch_detection)
+
+---
+
+## 📦 종료된 프로젝트
+
+### OnTheTop
+**2025.03 ~ 2025.08** | 카카오테크부트캠프 | ✅ 종료
+AI 기반 데스크테리어 추천 서비스
+
+- [프로젝트 메인](OnTheTop)
+- [AI Wiki - 모델 선정 & 성능 최적화](OTT-AI-Wiki)
+- [AI Wiki New](OTT-AI-Wiki-new)
+- [AI 개발 타임라인](OTT-AI-Wiki#📅-개발-일정)
 
 ---
 
