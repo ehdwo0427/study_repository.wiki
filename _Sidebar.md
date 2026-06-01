@@ -36,6 +36,7 @@
 드론 이미지 기반 객체 탐지 + GSD calibration + 수확량 예측
 
 - [프로젝트 메인](https://github.com/ehdwo0427/study_repository/wiki/포도밭-병해충-탐지-및-수확량-예측)
+- [관련 연구 종합 + 한계 (2026-05)](Grape-Yield-Research-Synthesis-2026-05) ← *최신*
 - [수확량 close-up 4장 + 3-Model (2026-05-19)](Drone-Yield-Prediction-Closeup-Test-2026-05-19)
 - [드론 포도 수확량 예측 — 파이프라인 (2026-05)](Drone-Yield-Prediction-Pipeline-2026-05)
 - [드론 포도송이 탐지 — 학습 변천사 (2026-04)](Drone-Detection-Progression-2026-04)
