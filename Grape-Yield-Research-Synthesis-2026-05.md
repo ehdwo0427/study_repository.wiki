@@ -351,3 +351,9 @@ YOLO-SAM      ──── YOLO+SAM2 동형 스택                          ← 
 ## 13. 한 줄 요약
 
 > **우리 close-up PoC는 학계 standard와 같은 길에 서 있음** (handheld RGB + segmentation + area→weight). 다만 **N=4, 단일 품종, 단일 view, 평면 정렬 미검증** 4중 한계로 "PoC 이상"으로 주장하면 안 됨. 즉시 도입 가능한 5가지 (ChArUco + 4각도 + 이중 모델 + LOOCV + GT SOP) 적용 후 30-50 GT 수집이 정공법.
+
+---
+
+## 📎 후속 작업
+
+- **2026-06**: [[Grape-Yield-Occlusion-UNet-Eval-2026-06]] — WGISD 정량 평가 + 자체 UNet 학습 (weight_err 1.8% 🏆) + 드론 cross-domain 한계 분석
