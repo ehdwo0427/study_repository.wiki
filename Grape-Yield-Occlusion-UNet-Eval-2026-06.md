@@ -256,6 +256,61 @@ WGISD 137장 (송이 GT mask 보유)
 
 ---
 
+## 7-bonus. 검증 — 우리 학습 YOLOv11 vs SAM3 zero-shot (충격 발견)
+
+V7 (YOLO + SAM3 box-prompt + UNet) 통합을 시도했는데 우리 드론 5장에서 YOLO가 송이를 너무 적게 잡음. 5장은 통계적으로 적으니 `grape_relabeling/test 29장` (YOLO 학습 시 test set, bbox GT 363 송이) 으로 정밀 평가.
+
+### 결과 (iou_thr=0.5)
+
+| Method | conf | imgsz | P | R | **F1** |
+| --- | --- | --- | --- | --- | --- |
+| **V3 SAM3 zero-shot** "grape bunch" | 0.25 | orig 2048 | **0.78** | **0.72** | **0.75** 🏆 |
+| V7 YOLOv11-large (mixed) | 0.25 | 1280 | 0.68 | 0.24 | 0.35 |
+
+→ **SAM3 zero-shot이 우리 학습 YOLO보다 F1 2배 좋음**.
+
+### YOLO 진단 sweep — 7 ckpt × 5 conf × 3 imgsz
+
+모든 후보 YOLO의 best F1 (iou=0.5):
+
+| ckpt | best conf | best imgsz | P | R | **F1** |
+| --- | --- | --- | --- | --- | --- |
+| yolo11l_wgisd_then_mixed | 0.05 | 1792 | 0.62 | 0.32 | 0.42 |
+| **yolo11m_wgisd_then_mixed** | 0.05 | 1792 | 0.57 | 0.36 | **0.44** (YOLO 최고) |
+| yolo26m_wgisd_then_mixed | 0.05 | 1536 | 0.53 | 0.32 | 0.40 |
+| phase2_v11l_joint | 0.05 | 1792 | 0.62 | 0.30 | 0.40 |
+| phase2_v11m_joint | 0.05 | 1280 | 0.46 | 0.36 | 0.41 |
+| phase2_v11m_joint_img1536 | 0.05 | 1792 | 0.62 | 0.25 | 0.36 |
+| phase2_v26m_joint | 0.05 | 1536 | 0.54 | 0.34 | 0.42 |
+
+- conf 0.25→0.05로 낮춰도 Recall 0.36 한계
+- imgsz 1280→1792로 키워도 Recall 0.36 한계
+- **모든 ckpt가 F1 0.36~0.44 범위** → 학습 자체의 구조적 한계
+
+### 진단 — 학습/test 라벨링 분포 차이
+
+| 원인 | 증거 |
+| --- | --- |
+| **test labeling이 빡빡** (작은/먼/가려진 송이까지 GT) | GT 363/29 = 사진당 12.5 송이 |
+| **YOLO 학습 데이터는 visible/명확한 송이만 GT** 가능성 | conf 0.05까지 낮춰도 Recall 0.36 |
+| **iou=0.3 loose 매칭에서도 R=0.49** | YOLO 위치는 일부 맞지만 작은 송이 누락 |
+
+### 시각 비교 (녹색 = GT, 노란 = SAM3, 청록 = YOLO)
+
+![relabeling test vis 1](https://i.imgur.com/nJvuhfv.jpeg)
+
+![relabeling test vis 4](https://i.imgur.com/8Acmxfp.jpeg)
+
+→ SAM3는 작은 송이까지 잘 잡지만 YOLO는 큰/명확한 송이만 검출.
+
+### 결정
+
+- ✅ **V3 (SAM3 단독) 유지** — F1 0.75로 학습 모델보다 우수
+- ❌ YOLO 통합 (V7) 폐기
+- 다음 우선순위: **GSD 보강 + 회귀식 재추정** (검출은 SAM3로 OK)
+
+---
+
 ## 8. 정직한 한계 (반드시 명시)
 
 1. **합성 occlusion ≠ 실제 잎 가림** — procedural 잎 (v1)은 카툰풍, 진짜 잎 (v2) 으로 교체했으나 paste 방식이라 depth/3D 구조 부족
