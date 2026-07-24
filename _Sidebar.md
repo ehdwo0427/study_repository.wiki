@@ -14,10 +14,11 @@
 ## 🚀 Projects (최신순)
 
 ### CCTV 자전거 경로 & 공회전 탐지 — 한동대학교 리빙랩
-**2026.05** **~** | @ Deepvisions
-캠퍼스 CCTV 4대 · 자전거 OCR + 차량 공회전 다중 신호
+**2026.05 ~ 2026.07** | @ Deepvisions | *PoC 종료*
+캠퍼스 CCTV · 자전거 OCR + 차량 공회전 다중 신호
 
 - [프로젝트 메인](CCTV-Bike-Idle-Detection-Project)
+- [**PoC 최종 결과 (2026-07 종료)**](CCTV-Bike-Idle-Detection-PoC-Final-2026-07)
 - [공회전 탐지 파이프라인 (2026-05)](CCTV-Idle-Detection-Pipeline-2026-05)
 - [후미등 분류기 3 모델 비교](CCTV-Brakelight-Classifier-3-Model-Comparison)
 
