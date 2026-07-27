@@ -202,7 +202,7 @@ YOLO 오탐 패턴: 사람 신발/그림자/잎 어두운 영역을 송이로 �
 ### 산출물
 
 ```
-/mnt/nas3/.../20260518_머루_측정데이터/test_data/
+<internal_storage>/20260518_머루_측정데이터/test_data/
 ├── IMG_8106.JPG, IMG_8157.JPG, IMG_8159.JPG, IMG_8170.JPG
 └── results/
     ├── sam3_text/  (overlay ×4 + json + csv)
@@ -221,13 +221,13 @@ YOLO 오탐 패턴: 사람 신발/그림자/잎 어두운 영역을 송이로 �
 ```bash
 # Batch (각 모델)
 for v in sam3_text yolov8m yolo11m; do
-  IMG_DIR="/mnt/nas3/.../test_data" VARIANT=$v DEVICE=0 \
+  IMG_DIR="<internal_data>/test_data" VARIANT=$v DEVICE=0 \
     python src/segmentation/bunch_measure_closeup_batch.py
 done
 
 # Overlay (두 모델 비교 + GT)
 for v in sam3_text yolov8m yolo11m; do
-  RESULTS_DIR="/mnt/nas3/.../test_data/results/$v" \
+  RESULTS_DIR="<internal_data>/test_data/results/$v" \
     K_VOL_DESK=0.252 K_VOL_WIN=0.252 K_VOL_TREE=0.252 \
     python src/segmentation/closeup_overlay_yield.py
 done
