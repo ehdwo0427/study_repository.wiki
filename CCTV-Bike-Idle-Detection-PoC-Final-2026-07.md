@@ -235,20 +235,10 @@ A 카메라 부감각이 40°+ 로 극단적이라 번호판 판독각이 원천
 - GPS 로 이동 추적 · 카메라로 특정 지점 검증
 - 확장성 · 정확성 · 비용 세 관점 모두 유리
 
-## 산출물 위치
+## 관련 문서
 
-### NAS 데이터
-
-- **자전거 프로젝트 root**: `/mnt/nas3/Datasets_modified/CCTV_bicycle_detection/`
-- **원본 CCTV 영상**: `/mnt/nas1/Datasets_modified/Handong_Univ_CCTV_bicycle_idling_detection/{A,B,C}/`
-- **자전거 경로 결과**: `bike_idle_result/bike_test_runs/2026-05-28_to_30_initial/`
-- **공회전 감지 결과**: `bike_idle_result/idle_test_runs/`
-- **YOLO 브레이크등 모델**: `experiment/taillight_yolo/run_yolo11s_v1/weights/best.pt`
-
-### 문서
-
-- 최종 보고서: 포항시 제출본 (별도 문서)
-- Notion PoC 정리: 상위 페이지 + 서브 4개 (자전거 / 브레이크등 / 공회전 / 산출물)
+- 최종 보고서: 포항시 제출본 (별도 관리)
+- 내부 산출물 및 데이터셋: 사내 스토리지에 별도 보관 (원본 CCTV 영상, 학습 데이터셋, YOLO 브레이크등 모델 가중치, 자전거 경로/공회전 감지 결과 CSV 및 시각화)
 - 관련 기술 문서:
   - [공회전 탐지 파이프라인 초기 설계 (2026-05)](CCTV-Idle-Detection-Pipeline-2026-05)
   - [후미등 분류기 3 모델 비교 (초기)](CCTV-Brakelight-Classifier-3-Model-Comparison)
