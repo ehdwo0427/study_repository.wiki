@@ -4,7 +4,7 @@
 
 ## 문서 역할
 
-드론 이미지 → 송이별 무게 추정 → 밭 단위 수확량(kg) 예측. detection plateau에서 segmentation·합성·GSD 환산 axis로 전환한 변천사.
+드론 이미지 → 송이별 무게 추정 → 밭 단위 수확량(kg) 예측. detection plateau에서 segmentation 합성 GSD 환산 axis로 전환한 변천사.
 
 ## 어디서 들어와서 어디로 이어지나
 
@@ -87,7 +87,7 @@ YOLO mixed-best detection → SAM3 box prompt → mask. 후처리 4단계 누적
 
 ### Post 검출 — SAM3 text prompt
 
-`SAM3.set_text_prompt("wooden post")` zero-shot. 좌·우 기둥 자동 검출 + fragment 합치기. **학습 없이 안정적**.
+`SAM3.set_text_prompt("wooden post")` zero-shot. 좌 우 기둥 자동 검출 + fragment 합치기. **학습 없이 안정적**.
 
 ---
 
@@ -97,11 +97,11 @@ YOLO mixed-best detection → SAM3 box prompt → mask. 후처리 4단계 누적
 
 | Step | 결과 |
 |---|---|
-| Post detection | 좌·우 기둥 2개 자동 |
+| Post detection | 좌 우 기둥 2개 자동 |
 | GSD 수평 | 3000mm / 2104px = **1.43 mm/px** |
 | GSD 수직 | 1500mm / 1426px = **1.05 mm/px** |
 | Perspective ratio | 0.74 (수직 26% 압축) |
-| Bunch detection | 79 raw → 53 (NMS·argmax 후) |
+| Bunch detection | 79 raw → 53 (NMS argmax 후) |
 | HSV 분류 | grape 34 / leaf 18 / unc 1 |
 | **Yield (grape only)** | **2.26 kg** (avg 67 g/송이) |
 
@@ -148,7 +148,7 @@ YOLO mixed-best detection → SAM3 box prompt → mask. 후처리 4단계 누적
 | **측면 / ground-level** | **SAM3 text** | 송이 전체 모양 보임 → CLIP 학습 분포 (web) 에 가까움 |
 | **드론 top-down** | **YOLO (학습한 거)** | drone domain specialized |
 
-→ **시점·도메인이 결정 요인**. 학습 도메인 = inference 도메인이어야 정확.
+→ **시점 도메인이 결정 요인**. 학습 도메인 = inference 도메인이어야 정확.
 
 ![3 variants on AI 측면 시점 (Gemini)](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/yield/comparison_ai_3variants.jpg)
 *AI 측면 시점에서 SAM3 text가 leaf 거의 없음 (1/40, 2.5%) — winner는 SAM3 text*
@@ -167,17 +167,17 @@ YOLO mixed-best detection → SAM3 box prompt → mask. 후처리 4단계 누적
 | 항목 | v1 (random + alpha) | v2 (wire-aware + Poisson) |
 |---|---|---|
 | 위치 | 완전 random (하늘/땅에도) | **wire 위 매달림** (LSD 활용) |
-| Blending | alpha (가장자리 도드라짐) | **Poisson seamlessClone** (색·톤 자연) |
+| Blending | alpha (가장자리 도드라짐) | **Poisson seamlessClone** (색 톤 자연) |
 | 합성 이미지 | 120 | 120 |
 | 총 송이 paste | 912 | 944 |
 
 #### Before — v1 (random + alpha)
 ![Phase A v1 — random position, alpha blending](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/yield/synth_v1_random.jpg)
-*송이가 하늘·땅에도 random 출현, alpha 가장자리 도드라짐*
+*송이가 하늘 땅에도 random 출현, alpha 가장자리 도드라짐*
 
 #### After — v2 (wire-aware + Poisson)
 ![Phase A v2 — wire-aware + Poisson](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/yield/synth_v2_wire_poisson.jpg)
-*송이가 wire 라인 (노랑) 근처에 매달림, Poisson으로 색·톤 자연*
+*송이가 wire 라인 (노랑) 근처에 매달림, Poisson으로 색 톤 자연*
 
 ---
 
@@ -196,7 +196,7 @@ Paint by Example (SD v1.4 기반) PoC. **결론**: 수확량 예측 paradigm에�
 ## 핵심 발견
 
 ### 1. Detection plateau 후 axis 전환의 가치
-+0.005 짜내는 것보다 segmentation·면적·무게 회귀 axis 진입이 본질에 가까움.
++0.005 짜내는 것보다 segmentation 면적 무게 회귀 axis 진입이 본질에 가까움.
 
 ### 2. SAM3 vs YOLO — 도메인 specialization이 결정
 - YOLO ⭐ drone top-down (specialized)
@@ -204,7 +204,7 @@ Paint by Example (SD v1.4 기반) PoC. **결론**: 수확량 예측 paradigm에�
 - 어느 게 좋냐 X, **어느 시점이냐**가 답
 
 ### 3. Overlap 처리는 4단계 누적
-단일 NMS로 안 됨. bbox NMS · mask-IoU NMS · clip · pixel-argmax 모두 다른 종류 문제.
+단일 NMS로 안 됨. bbox NMS  mask-IoU NMS  clip  pixel-argmax 모두 다른 종류 문제.
 
 ### 4. AI 합성 이미지로 검증 시 주의
 AI 깨끗함이 detection 정확도를 inflate. 진짜 production 데이터로 cross-check 필수.

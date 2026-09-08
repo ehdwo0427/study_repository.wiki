@@ -119,11 +119,11 @@ YOLO-SAM      ──── YOLO+SAM2 동형 스택                          ← 
 
 | 모델 | 식 | 일반 b 범위 | 우리 적용 |
 | --- | --- | --- | --- |
-| **Power law (우리 채택)** | w = a · A^b | 0.75 – 1.5 | b=0.78 — 범위 내 (비물리적 X), 단 N=4 fit |
-| **구 부피** | w = ρ · π/6 · D³ ≈ a · D³ | ρ ≈ 1.05 g/cm³ (berry) | 송이는 구 아님 → over-estimate 경향 |
-| **Berry count × mean** | w = n_visible · ⟨w_berry⟩ · c_occ | c_occ ≈ 1.5–3 | berry 작아서 어렵지만 cross-check |
-| **L × W²** | w = k · L · W² | 변동 큼 | quick sanity |
-| **Allometric log** | log w = log a + b · log A | b 0.75–1.5 | LOOCV로 b CI 보고 권장 |
+| **Power law (우리 채택)** | w = a  A^b | 0.75 – 1.5 | b=0.78 — 범위 내 (비물리적 X), 단 N=4 fit |
+| **구 부피** | w = ρ  π/6  D³ ≈ a  D³ | ρ ≈ 1.05 g/cm³ (berry) | 송이는 구 아님 → over-estimate 경향 |
+| **Berry count × mean** | w = n_visible  ⟨w_berry⟩  c_occ | c_occ ≈ 1.5–3 | berry 작아서 어렵지만 cross-check |
+| **L × W²** | w = k  L  W² | 변동 큼 | quick sanity |
+| **Allometric log** | log w = log a + b  log A | b 0.75–1.5 | LOOCV로 b CI 보고 권장 |
 
 ### 우리 b = 0.78 해석
 
@@ -141,7 +141,7 @@ YOLO-SAM      ──── YOLO+SAM2 동형 스택                          ← 
 | **흰 보드 16cm (현재)** | 쉬움 | ±2~5% | SAM3 text "white board" 양호 | 평면 깊이차로 5~10% 추가 오차 |
 | **ChArUco A4 (권장 중간 단계)** | 매우 쉬움 (cv2.aruco) | **±0.5%** | OpenCV 직접 | $15, 라미네이팅, **자동 pose** |
 | **체커보드** | 쉬움 | ±0.3% | OpenCV | 전체 보드 보여야 |
-| **트렐리스 기둥 80mm (드론용)** | 보통 | ±5~10% | SAM3 text "metal pole" 양호 | 거리·기울기 의존, 별도 calibration |
+| **트렐리스 기둥 80mm (드론용)** | 보통 | ±5~10% | SAM3 text "metal pole" 양호 | 거리 기울기 의존, 별도 calibration |
 | **와이어** | 어려움 | ±10~15% | SAM 약함 | 추천 X |
 | **동전** | 쉬움 | ±1% | YOLO 학습 쉬움 | 한국 동전 정합 라이브러리 |
 
@@ -233,8 +233,8 @@ YOLO-SAM      ──── YOLO+SAM2 동형 스택                          ← 
    - 참고: [A4 GCNet](https://pmc.ncbi.nlm.nih.gov/articles/PMC11856392/)
 
 3. **이중 모델 보고**
-   - (a) 우리 power law `w = a · A^b`
-   - (b) Aquino식 `w = n_visible · ⟨w_berry⟩ · c`
+   - (a) 우리 power law `w = a  A^b`
+   - (b) Aquino식 `w = n_visible  ⟨w_berry⟩  c`
    - 두 추정 mean ± diff 보고 → 단일 모델 의존 회피
    - 참고: [A3 Aquino](https://www.sciencedirect.com/science/article/abs/pii/S0168169919326432)
 
@@ -308,7 +308,7 @@ YOLO-SAM      ──── YOLO+SAM2 동형 스택                          ← 
 - [Victorino et al. 2024, OENO One 9309](https://oeno-one.eu/article/view/9309)
 
 ### SAM/YOLO 스택
-- [SAM 3, arXiv:2511.16719 (2025-11)](https://arxiv.org/abs/2511.16719) · [Meta blog](https://ai.meta.com/blog/segment-anything-model-3/)
+- [SAM 3, arXiv:2511.16719 (2025-11)](https://arxiv.org/abs/2511.16719)  [Meta blog](https://ai.meta.com/blog/segment-anything-model-3/)
 - [SAM3 vs YOLO benchmark, arXiv:2512.11884](https://arxiv.org/html/2512.11884v1)
 - [YOLO-SAM AgriScan, Sensors 25(24):7678](https://www.mdpi.com/1424-8220/25/24/7678)
 - [YOLOv11 + SAM canopy, CEA 2025](https://www.sciencedirect.com/science/article/abs/pii/S0168169925006076)
@@ -333,7 +333,7 @@ YOLO-SAM      ──── YOLO+SAM2 동형 스택                          ← 
 - [Ficus carica mass (PMC3967750)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3967750/)
 
 ### 데이터셋
-- [WGISD Zenodo 10.5281/zenodo.3361736](https://zenodo.org/records/3361736) · [GitHub thsant/wgisd](https://github.com/thsant/wgisd)
+- [WGISD Zenodo 10.5281/zenodo.3361736](https://zenodo.org/records/3361736)  [GitHub thsant/wgisd](https://github.com/thsant/wgisd)
 - [Casado-García et al. 2023, Agronomy 13(8):1995](https://www.mdpi.com/2073-4395/13/8/1995)
 - [AgML, GitHub Project-AgML](https://github.com/Project-AgML/AgML)
 - [Roboflow Universe](https://universe.roboflow.com)

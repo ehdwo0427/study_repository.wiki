@@ -11,7 +11,7 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 
 **[Deepvisions](https://www.deepvisions.co.kr) | AI Engineer (2026.03 ~ 재직중)**
 
-드론·CCTV·엣지 디바이스 기반 Vision AI 파이프라인을 담당하고 있습니다. 아래 정리된 프로젝트 중 **포도밭 (송이 탐지·수확량 예측)**, **야생동물 RPi 엣지 배포**, **CCTV 자전거 / 공회전 / 후미등 분류**는 모두 Deepvisions 재직 중 진행한 작업입니다. **OnTheTop**은 카카오테크부트캠프 (2025) 과정 중 진행한 별도 프로젝트입니다.
+드론 CCTV 엣지 디바이스 기반 Vision AI 파이프라인을 담당하고 있습니다. 아래 정리된 프로젝트 중 **포도밭 (송이 탐지 수확량 예측)**, **야생동물 RPi 엣지 배포**, **CCTV 자전거 / 공회전 / 후미등 분류**는 모두 Deepvisions 재직 중 진행한 작업입니다. **OnTheTop**은 카카오테크부트캠프 (2025) 과정 중 진행한 별도 프로젝트입니다.
 
 ---
 
@@ -29,7 +29,7 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 | **SAM3** | Foundation segmentation 모델 검증 & mask 라벨링 | [SAM3 vs YOLO 비교](SAM3-vs-Fine-tuned-YOLO-on-Drone-Imagery) |
 | **YOLO11n + ncnn FP16** | 라즈베리파이 4 엣지 실시간 추론 (5종 야생동물) | [야생동물 탐지 - RPi 엣지 배포](Vineyard-Wildlife-Guard-on-RPi-Edge) |
 | **picamera2 + OpenCV** | RPi 카메라 실시간 캡처 + bbox annotation | [야생동물 탐지 - RPi 엣지 배포](Vineyard-Wildlife-Guard-on-RPi-Edge) |
-| **YOLO11 + ByteTrack** | CCTV 부감 시점 차량·사람·자전거 검출/추적 | [CCTV 자전거 경로 & 공회전 탐지](CCTV-Bike-Idle-Detection-Project) |
+| **YOLO11 + ByteTrack** | CCTV 부감 시점 차량 사람 자전거 검출/추적 | [CCTV 자전거 경로 & 공회전 탐지](CCTV-Bike-Idle-Detection-Project) |
 | **EfficientNet-B0** | 차량 후미등 ON/OFF 이진 분류 (공회전 보조 신호) | [후미등 분류기 3 모델 비교](CCTV-Brakelight-Classifier-3-Model-Comparison) |
 | **시간축 상태기계** | CCTV 부감 시점에서 운전자 탑승 추정 (BoardingTracker) | [공회전 탐지 파이프라인](CCTV-Idle-Detection-Pipeline-2026-05) |
 
@@ -42,7 +42,7 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 ### 🚲 CCTV 자전거 경로 추적 & 차량 공회전 탐지 — 국내 대학교 리빙랩
 **2026.05 ~ 진행중** | **@ Deepvisions** | 📊 [상세 기록](CCTV-Bike-Idle-Detection-Project)
 
-✨ 캠퍼스 CCTV 4대 위에 두 가지 컴퓨터비전 시스템을 **같은 파이프라인 백본**으로 올리는 풀스택 추론·통합 파이프라인
+✨ 캠퍼스 CCTV 4대 위에 두 가지 컴퓨터비전 시스템을 **같은 파이프라인 백본**으로 올리는 풀스택 추론 통합 파이프라인
 
 핵심 질문:
 - COCO 가중치가 부감 CCTV 시점에서 어디까지 통하고 어디서 무너지는가
@@ -56,7 +56,7 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 - [후미등 ON/OFF 분류기 3 모델 비교](CCTV-Brakelight-Classifier-3-Model-Comparison)
 
 추천 읽기 순서:
-1. [CCTV 자전거 경로 & 공회전 탐지 (메인)](CCTV-Bike-Idle-Detection-Project) ← *전체 흐름·의사결정*
+1. [CCTV 자전거 경로 & 공회전 탐지 (메인)](CCTV-Bike-Idle-Detection-Project) ← *전체 흐름 의사결정*
 2. [공회전 탐지 파이프라인](CCTV-Idle-Detection-Pipeline-2026-05) ← *boarding 상태기계 + idle 로직*
 3. [후미등 분류기 3 모델 비교](CCTV-Brakelight-Classifier-3-Model-Comparison) ← *3 모델 병렬 학습 + 도메인 갭*
 
@@ -65,7 +65,7 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 ### 🦌 야생동물 탐지 — Raspberry Pi 4 엣지 배포
 **2026.04 ~ 진행중** | **@ Deepvisions** | 📊 [상세 기록](Vineyard-Wildlife-Guard-on-RPi-Edge)
 
-✨ 포도밭 침입 야생동물(노루·멧돼지·오소리·너구리·조류) **5종 multi-class fine-tune → 라즈베리파이 4 엣지 실시간 검출**까지 가져가는 풀스택 ML 배포
+✨ 포도밭 침입 야생동물(노루 멧돼지 오소리 너구리 조류) **5종 multi-class fine-tune → 라즈베리파이 4 엣지 실시간 검출**까지 가져가는 풀스택 ML 배포
 
 > 아래 [포도밭 병해충/수확량 예측](https://github.com/ehdwo0427/study_repository/wiki/포도밭-병해충-탐지-및-수확량-예측)과 같은 도메인(스마트 포도밭)이지만, 포트폴리오상 **드론 정밀 탐지**와 **엣지 디바이스 실시간 운용**이 별개 기술 스택이라 분리 기록.
 
@@ -83,7 +83,7 @@ Vision AI와 LLM을 활용한 프로덕션 서비스 개발에서의 **기술적
 - [카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP)
 
 추천 읽기 순서:
-1. [야생동물 탐지 — RPi 엣지 배포 (메인)](Vineyard-Wildlife-Guard-on-RPi-Edge) ← *전체 흐름·의사결정 결산 문서*
+1. [야생동물 탐지 — RPi 엣지 배포 (메인)](Vineyard-Wildlife-Guard-on-RPi-Edge) ← *전체 흐름 의사결정 결산 문서*
 2. [5종 multi-class 학습 변천사](Vineyard-Wildlife-Multiclass-Training)
 3. [RPi 4 추론 백엔드 비교](Vineyard-Wildlife-RPi-Runtime-Comparison)
 4. [INT8 양자화 진단](Vineyard-Wildlife-INT8-Quantization-Diagnosis)

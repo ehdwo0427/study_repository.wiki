@@ -16,8 +16,8 @@
 | **Routers (/healthcheck)** | 서버 상태     | - 서버 상태 확인(GCP 이용하므로 필요하다고 판단됨           |
 | **Routers (/generated/v1)** | v1 엔드포인트 제공     | - `/generated`, `/prompt` 등 v1 API 정의<br/>- 요청 유효성 검사           |
 | **Routers (/generated/v2)** | v2 엔드포인트 준비(Stub)| - 자체 모델 서빙을 위한 v2 API 스켈레톤                              |
-| **Services:DALL·E3**  | DALL·E 3 연동          | - DALL·E 3 HTTP API 호출로 이미지 생성                              |
-| **Services:GPT‑4o**   | GPT‑4o 연동           | - GPT‑4o HTTP API 호출로 프롬프트 생성·후처리                         |
+| **Services:DALL E3**  | DALL E 3 연동          | - DALL E 3 HTTP API 호출로 이미지 생성                              |
+| **Services:GPT‑4o**   | GPT‑4o 연동           | - GPT‑4o HTTP API 호출로 프롬프트 생성 후처리                         |
 | **Services:Custom**   | 커스텀 모델 추론        | - 자체 모델(추론 서버) 호출                                        |
 | **Services:Storage**  | S3 업로드/다운로드     | - 입력/생성 이미지 S3 업로드<br/>- Presigned URL 관리               |
 
@@ -39,16 +39,16 @@ fastapi_project/                   # 프로젝트 루트
 │   ├── services/                  # 비즈니스 로직 & 외부 API 통합
 │   │   ├── desk_classify.py       # Desk 확인 유무 판단 함수
 │   │   ├── vision2text.py         # GPT‑4o 기반 image→text 변환 함수
-│   │   ├── dall_e3.py             # DALL·E 3 기반 text+image→image 생성 함수
+│   │   ├── dall_e3.py             # DALL E 3 기반 text+image→image 생성 함수
 │   │   ├── inference.py           # image2text→image2image 전체 Orchestration
 │   │   └── storage.py             # S3 업로드/다운로드 및 Presigned URL 관리
 │   ├── core/                      # 공통 설정 & 유틸리티
 │   │   ├── config.py              # 환경변수 로드, 로깅 설정, IAM 정책
 │   │   └── errors.py              # 공통 예외 클래스 정의
 │   └── ml_models/                 # ML 모델 파일 저장소
-│       ├── dalle3/                # v1 DALL·E 3 가중치·설정 파일
+│       ├── dalle3/                # v1 DALL E 3 가중치 설정 파일
 │       ├── classify_cnn/          # v1 classify cnn model 가중치 파일
-│       └── custom/                # v2 자체 모델 가중치·설정 파일
+│       └── custom/                # v2 자체 모델 가중치 설정 파일
 ├── tests/                         # 테스트 코드
 │   ├── unit/                      # 단위 테스트
 │   │   ├── test_services.py       # 서비스 로직 테스트
@@ -156,7 +156,7 @@ fastapi_project/                   # 프로젝트 루트
 - **내부 모듈 호출**: Python 함수 호출  
   - ex) `inference.background_generate(task_id)`
 - **외부 서비스 호출**: HTTP REST API  
-  - DALL·E 3, GPT‑4o, Naver Shopping API
+  - DALL E 3, GPT‑4o, Naver Shopping API
 - **비동기 작업**: FastAPI `BackgroundTasks` (추후 Celery 교체 가능)
 
 ---
@@ -164,8 +164,8 @@ fastapi_project/                   # 프로젝트 루트
 ## 모듈화 기대 효과 및 장점
 
 - **단일 책임 원칙(SRP) 적용**  
-  - 모듈별 관심사 분리 → 코드 가독성·유지보수성 향상  
-- **독립적 개발·테스트**  
+  - 모듈별 관심사 분리 → 코드 가독성 유지보수성 향상  
+- **독립적 개발 테스트**  
   - 서비스, 스토리지, DB를 각자 Mock/Stubs로 분리 → 병렬 개발 가능  
 - **확장성**  
   - v2 커스텀 모델 추가 시 `services/custom.py` + `routers/v2.py`만 구현 → 타 모듈 재사용
@@ -175,20 +175,20 @@ fastapi_project/                   # 프로젝트 루트
 - **장애 격리**  
   - 한 모듈 장애 시 전체 서비스 영향 최소화  
 - **변경 용이성**  
-  - 예: DALL·E 3 → 다른 모델 전환 시 `services/dall_e3.py`만 수정
+  - 예: DALL E 3 → 다른 모델 전환 시 `services/dall_e3.py`만 수정
 
 ---
 
 ## 모듈화 설계가 서비스 시나리오에 부합함을 보여주는 근거
 
 1. **모델 교체 시나리오**  
-   - DALL·E 3 API 버전 변경 혹은 중단 발생 → `services/dall_e3.py` 로직만 수정 후 배포  
+   - DALL E 3 API 버전 변경 혹은 중단 발생 → `services/dall_e3.py` 로직만 수정 후 배포  
 2. **기능 확장 시나리오**  
    - 사용자 요청 시 이미지 태깅 + 감정 분석 추가 → `services/gpt4o.py`에 새로운 함수 추가 + `routers/v1.py` 엔드포인트 확장  
 3. **성능 확장 시나리오**  
    - 추론 지연 증가 시 → CNN Classification model 사용하여 Desk 판단 유무 빠르게 확인하여 백엔드와의 서버 소통 시간 단축
 4. **팀 협업 시나리오**  
-   - Frontend 팀: API Gateway·Router 스펙 작업  
-   - Backend 팀: Service·DB 모듈 구현  
-   - DevOps 팀: 인프라(컨테이너·네트워크·IAM) 구성  
+   - Frontend 팀: API Gateway와 Router 스펙 작업  
+   - Backend 팀: Service와 DB 모듈 구현  
+   - DevOps 팀: 인프라(컨테이너 네트워크 IAM) 구성  
    → 역할 구분 명확, 병목 없는 병렬 작업 가능  

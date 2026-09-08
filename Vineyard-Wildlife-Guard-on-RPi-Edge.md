@@ -20,7 +20,7 @@
 
 ![Edge ML Pipeline](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/pipeline_overview.png)
 
-이 프로젝트는 포도밭에 침입하는 야생동물(노루·멧돼지·오소리·너구리·조류) 5종을 라즈베리파이 4에서 실시간으로 탐지하는 것을 목표로 하고 있습니다.
+이 프로젝트는 포도밭에 침입하는 야생동물(노루 멧돼지 오소리 너구리 조류) 5종을 라즈베리파이 4에서 실시간으로 탐지하는 것을 목표로 하고 있습니다.
 
 같은 도메인의 [드론 포도송이 탐지](https://github.com/ehdwo0427/study_repository/wiki/포도밭-병해충-탐지-및-수확량-예측)와는 분리해서 보고 있습니다. 포도송이 탐지가 "데이터가 적은 환경에서 정확도를 짜내는" 트랙이라면, 이 프로젝트는 "충분한 데이터 + 엣지 디바이스 제약" 트랙이라 기술 스택과 의사결정 기준이 완전히 다릅니다.
 
@@ -30,7 +30,7 @@
 
 ![5 species — Before / After detection](https://raw.githubusercontent.com/wiki/ehdwo0427/study_repository/images/wildlife/detect_5species_overview.png)
 
-> 위에서부터 노루·멧돼지·오소리·너구리·조류. 야간 IR 카메라트랩(상위 4종)부터 주간 일반 카메라(조류)까지 분포가 섞여 있는데, 한 모델로 모두 처리.
+> 위에서부터 노루 멧돼지 오소리 너구리 조류. 야간 IR 카메라트랩(상위 4종)부터 주간 일반 카메라(조류)까지 분포가 섞여 있는데, 한 모델로 모두 처리.
 
 ## 문제 정의
 
@@ -44,8 +44,8 @@
 - 라즈베리파이 4는 CPU-only이고 Cortex-A72 4코어로 GPU 가속이 없다.
 - 일반적인 데스크톱 추론 백엔드(PyTorch, TensorRT)는 ARM에서 제대로 돌지 않는다.
 - ARM에서 쓸 수 있는 백엔드(ncnn / onnxruntime / TFLite)마다 양자화 지원 수준이 다르다.
-- INT8 양자화는 한 줄 옵션처럼 보이지만 실제로는 calibration 전처리·detection head·activation 분포까지 챙겨야 한다.
-- 발열·재부팅·SSH 끊김·외부 접속 같은 운용 변수가 모델 정확도만큼이나 결과에 영향을 준다.
+- INT8 양자화는 한 줄 옵션처럼 보이지만 실제로는 calibration 전처리 detection head와 activation 분포까지 챙겨야 한다.
+- 발열 재부팅 SSH 끊김 외부 접속 같은 운용 변수가 모델 정확도만큼이나 결과에 영향을 준다.
 
 ## 내가 보고 있는 문제
 
@@ -72,13 +72,13 @@
 - 백엔드는 **ncnn FP16** 이 현 시점 베스트로 보고 있다.
 - INT8 양자화는 onnxruntime ARM EP 한계로 일단 보류한다.
 - imgsz는 **320을 기본**으로, 정밀 분석용으로 640을 옵션화한다.
-- 변환·양자화는 dev에서, 엣지는 추론만 담당하는 것이 더 안정적이다.
+- 변환 양자화는 dev에서, 엣지는 추론만 담당하는 것이 더 안정적이다.
 
 ## 왜 이런 접근을 선택했는가
 
 - 5 FPS가 운영 기준이라, 정확도가 더 좋아도 FPS가 절반인 옵션은 받아들일 수 없었다.
 - INT8 양자화는 속도 향상이 매력적이지만, 정확도 손실 30% 이상이면 의미가 없다고 봤다.
-- 양자화·변환을 RPi에서 돌리다 OOM 의심 재부팅을 겪고 나서, **dev에서 만들고 엣지엔 산출물만 보내는 분리** 가 더 안정적임을 체감했다.
+- 양자화 변환을 RPi에서 돌리다 OOM 의심 재부팅을 겪고 나서, **dev에서 만들고 엣지엔 산출물만 보내는 분리** 가 더 안정적임을 체감했다.
 - 현장 카메라의 false positive는 모델 retrain 전이라도 confidence 임계값/클래스별 임계값/시간 일관성 필터로 1차 보완 가능하다고 판단했다.
 
 ## 도입 기술별 예상 문제
@@ -114,7 +114,7 @@
 
 ## 예상 파이프라인
 
-1. 5종 데이터 수집·통합 (자동 split 스크립트로 70/20/10)
+1. 5종 데이터 수집 통합 (자동 split 스크립트로 70/20/10)
 2. YOLO11n multi-class fine-tune (imgsz 320 + 640 병렬)
 3. 추론 백엔드 비교 (torch / onnxruntime / ncnn)
 4. 양자화 시도 및 진단 (INT8 망가짐 → FP16 유지)
@@ -128,7 +128,7 @@
 
 1. ncnn FP16 + imgsz 320을 데모 기본 조합으로 확정한다.
 2. 카메라 MVP의 false positive(특히 bird 클래스)를 임계값/시간 일관성으로 1차 보완한다.
-3. 발열·안정성을 1시간 연속 테스트로 검증한다.
+3. 발열 안정성을 1시간 연속 테스트로 검증한다.
 4. 추후 RPi 5 / Hailo-8L NPU / Jetson Orin Nano 비교 트랙은 별도 분기로 분리한다.
 5. INT8 양자화는 ncnn 시스템 바이너리 컴파일 또는 QAT 트랙으로 다시 검토 가능성을 열어둔다.
 
@@ -155,7 +155,7 @@
 | picamera2 + ncnn 실시간 검출 MVP | 학습 시점 mAP와 현장 deploy 환경의 차이를 직접 측정하기 위해 | [카메라 실시간 검출 MVP](Vineyard-Wildlife-Realtime-Camera-MVP) |
 
 ### 5. 앞으로 확장할 수 있는 문서들
-- 1시간 연속 안정성 테스트 결과 (발열·메모리 추이)
+- 1시간 연속 안정성 테스트 결과 (발열 메모리 추이)
 - 모션 게이트 도입과 평균 부하 절감 측정
 - RPi 5 / Hailo-8L NPU / Jetson Orin Nano 비교 실험
 - ncnn INT8 시스템 바이너리 컴파일 트랙

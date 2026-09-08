@@ -18,7 +18,7 @@ WGISD 137장에 진짜 포도잎 합성 occlusion (2,732 sample) 만들어서 ba
 | 단계 | PoC → drone 적용 검증 단계 |
 | 검출 | SAM3 text-prompt ("grape bunch" / "grape leaf" / "vertical pole") |
 | Reference | 트렐리스 기둥 80mm 지름 |
-| 무게 식 | w = 11.74 · A^0.78 (변경 없음, 재추정 필요) |
+| 무게 식 | w = 11.74  A^0.78 (변경 없음, 재추정 필요) |
 | 드론 test set | DJI Zenmuse P1 5장 (수확량 테스트용) |
 | 학습 모델 (신규) | **자체 UNet amodal segmentation** (14.3M params, 57MB) |
 | 학습 데이터 | WGISD 137장 × 진짜 잎 4단계 occlusion = **2,732 sample** |

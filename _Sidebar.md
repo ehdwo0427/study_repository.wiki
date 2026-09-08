@@ -15,7 +15,7 @@
 
 ### CCTV 자전거 경로 & 공회전 탐지 — 국내 대학교 리빙랩
 **2026.05 ~ 2026.07** | @ Deepvisions | *PoC 종료*
-캠퍼스 CCTV · 자전거 OCR + 차량 공회전 다중 신호
+캠퍼스 CCTV  자전거 OCR + 차량 공회전 다중 신호
 
 - [프로젝트 메인](CCTV-Bike-Idle-Detection-Project)
 - [**PoC 최종 결과 (2026-07 종료)**](CCTV-Bike-Idle-Detection-PoC-Final-2026-07)
@@ -24,7 +24,7 @@
 
 ### 야생동물 탐지 — RPi 엣지 배포
 **2026.04** **~** | @ Deepvisions
-포도밭 침입 탐지 (5종 multi-class · 라즈베리파이 4 실시간)
+포도밭 침입 탐지 (5종 multi-class  라즈베리파이 4 실시간)
 
 - [프로젝트 메인](Vineyard-Wildlife-Guard-on-RPi-Edge)
 - [5종 multi-class 학습 변천사](Vineyard-Wildlife-Multiclass-Training)
